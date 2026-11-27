@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "تندرست؛ دستیار هوشمند تغذیه",
+  "short_name": "تندرست",
+  "description": "دستیار هوشمند تغذیه برای ثبت غذاهای ایرانی، محاسبه کالری، مدیریت آب مصرفی و مشاهده گزارش‌های تغذیه‌ای",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6FAF8",
+  "theme_color": "#238B68",
+  "categories": [
+    "health",
+    "food",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

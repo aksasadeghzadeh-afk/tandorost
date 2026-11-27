@@ -1,0 +1,3586 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#238B68" />
+  <!-- PWA Manifest -->
+<link rel="manifest" href="./manifest.json">
+
+<!-- PWA Theme Color -->
+<meta name="theme-color" content="#238B68">
+
+<!-- Mobile Web App -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تندرست">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<!-- PWA Icons -->
+<link rel="icon" type="image/png" sizes="192x192"
+      href="./icon-192.png">
+
+<link rel="apple-touch-icon" sizes="192x192"
+      href="./icon-192.png">
+  
+    
+  
+  
+  
+  <title>تندرست؛ دستیار هوشمند تغذیه</title>
+  <!-- جلوگیری از چشمک‌زدن تم هنگام بارگذاری -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('tandorost_v1_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --primary: #238B68;
+      --primary-hover: #1b6f53;
+      --secondary: #DDF3E9;
+      --secondary-text: #165942;
+      --accent: #F2A65A;
+      --warning: #E9A23B;
+      --danger: #D64545;
+      --danger-bg: #FDECEC;
+      --success: #238B68;
+      --bg: #F6FAF8;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF5F1;
+      --text: #24352D;
+      --text-muted: #5C7067;
+      --border: #D7E5DE;
+      --shadow: 0 4px 16px rgba(36, 53, 45, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-height: 68px;
+      --sidebar-width: 260px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #2FA87F;
+      --primary-hover: #3BC093;
+      --secondary: #1E3A30;
+      --secondary-text: #9BE3C7;
+      --accent: #F2A65A;
+      --warning: #E9A23B;
+      --danger: #F06A6A;
+      --danger-bg: #3D1F22;
+      --success: #2FA87F;
+      --bg: #17231F;
+      --surface: #1F2E29;
+      --surface-alt: #263832;
+      --text: #EAF3EF;
+      --text-muted: #9FB3AA;
+      --border: #2F443D;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      padding-bottom: calc(var(--nav-height) + 18px);
+    }
+
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 24px;
+        padding-right: var(--sidebar-width);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* لایه کناری دسکتاپ */
+    .desktop-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: var(--sidebar-width);
+        background-color: var(--surface);
+        border-left: 1px solid var(--border);
+        padding: 20px 14px;
+        z-index: 40;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary);
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-weight: bold;
+      text-align: right;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background-color: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background-color: var(--secondary);
+      color: var(--secondary-text);
+    }
+
+    /* ناوبری پایین موبایل */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: var(--nav-height);
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 45;
+      padding: 4px 2px;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+
+    .mob-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 4px 2px;
+      min-width: 0;
+    }
+
+    .mob-nav-btn.active {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .mob-nav-btn.fab-center {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-radius: 14px;
+      margin: 2px 4px;
+      font-weight: bold;
+    }
+
+    /* هدر بالا */
+    .top-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-logo-wrap {
+        display: none;
+      }
+    }
+
+    .date-pill {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* کانتینر اصلی */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    @media (min-width: 600px) {
+      .container {
+        padding: 22px 24px;
+      }
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* کارت‌ها و چیدمان */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* دکمه‌ها */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: bold;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-text);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #24352D;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    /* فرم‌ها */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .form-error {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--danger);
+      margin-top: 4px;
+      font-weight: bold;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .form-control.invalid {
+      border-color: var(--danger);
+    }
+
+    /* آمار داشبورد */
+    .stat-box {
+      background-color: var(--surface-alt);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .stat-unit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    /* نوار پیشرفت */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    .progress-fill.accent {
+      background-color: var(--accent);
+    }
+
+    /* برچسب‌ها */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      background-color: var(--secondary);
+      color: var(--secondary-text);
+    }
+
+    .badge-warn {
+      background-color: rgba(233, 162, 59, 0.18);
+      color: #B4690E;
+    }
+
+    [data-theme="dark"] .badge-warn {
+      color: #F5C375;
+    }
+
+    .badge-sample {
+      background-color: rgba(242, 166, 90, 0.22);
+      color: #A8590C;
+      border: 1px dashed var(--accent);
+    }
+
+    [data-theme="dark"] .badge-sample {
+      color: #F7BC7E;
+    }
+
+    /* آیتم‌های لیست */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--bg);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .list-item-main {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .list-item-title {
+      font-weight: bold;
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .list-item-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .list-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* حالت خالی */
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background-color: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin: 10px 0 6px;
+      font-size: 1rem;
+    }
+
+    .empty-state p {
+      font-size: 0.86rem;
+      max-width: 420px;
+      margin: 0 auto 14px;
+    }
+
+    /* نمودارهای SVG */
+    .chart-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      padding-top: 8px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* تب‌ها و فیلترها */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .chip.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* مودال و دیالوگ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(16, 26, 22, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* اعلان زنده (Toast) */
+    .toast-region {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+      z-index: 120;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background-color: var(--text);
+      color: var(--bg);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast.success {
+      background-color: #1F7A5B;
+      color: #FFFFFF;
+    }
+
+    .toast.warning {
+      background-color: #B4690E;
+      color: #FFFFFF;
+    }
+
+    .toast.error {
+      background-color: #C53030;
+      color: #FFFFFF;
+    }
+
+    /* صفحه خوشامدگویی تمام‌عرض */
+    .onboarding-wrap {
+      max-width: 640px;
+      margin: 10px auto;
+    }
+
+    .disclaimer-box {
+      background-color: var(--surface-alt);
+      border-right: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    @media print {
+      .desktop-sidebar, .mobile-bottom-nav, .top-header, .no-print {
+        display: none !important;
+      }
+      body {
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #CCCCCC !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- منطقه اعلان‌های دسترسی‌پذیر -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- سایدبار دسکتاپ -->
+  <aside class="desktop-sidebar" aria-label="منوی اصلی برنامه">
+    <div>
+      <div class="brand-box">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#238B68"/>
+          <circle cx="32" cy="34" r="18" fill="#FFFFFF"/>
+          <circle cx="32" cy="34" r="13" stroke="#DDF3E9" stroke-width="2.5"/>
+          <path d="M32 14C39 14 45 19 45 26C38 26 32 21 32 14Z" fill="#DDF3E9"/>
+          <path d="M32 17C26 17 22 21 22 26C27 26 32 22 32 17Z" fill="#F2A65A"/>
+        </svg>
+        <div>
+          <span class="brand-title">تندرست</span>
+          <span class="brand-sub">دستیار هوشمند تغذیه</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNav">
+        <button type="button" class="nav-item active" data-page="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>داشبورد</span>
+        </button>
+        <button type="button" class="nav-item" data-page="diary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>دفترچه غذایی</span>
+        </button>
+        <button type="button" class="nav-item" data-page="foods">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>بانک غذاهای ایرانی</span>
+        </button>
+        <button type="button" class="nav-item" data-page="water">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span>مدیریت آب مصرفی</span>
+        </button>
+        <button type="button" class="nav-item" data-page="reports">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>گزارش‌ها و نمودارها</span>
+        </button>
+        <button type="button" class="nav-item" data-page="profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>پروفایل و تنظیمات</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="stat-box" style="font-size: 0.78rem;">
+      <strong>ذخیره‌سازی محلی امن</strong>
+      <p style="color: var(--text-muted); margin-top: 4px;">تمام داده‌ها در مرورگر شما (IndexedDB) نگهداری می‌شوند و به هیچ سروری ارسال نمی‌گردند.</p>
+    </div>
+  </aside>
+
+  <!-- هدر بالا -->
+  <header class="top-header">
+    <div class="header-left">
+      <div class="mobile-logo-wrap">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#238B68"/>
+          <circle cx="32" cy="34" r="18" fill="#FFFFFF"/>
+          <path d="M32 14C39 14 45 19 45 26C38 26 32 21 32 14Z" fill="#DDF3E9"/>
+        </svg>
+        <strong style="color: var(--primary); font-size: 1.05rem;">تندرست</strong>
+      </div>
+      <span class="date-pill" id="headerJalaliDate">در حال بارگذاری تاریخ...</span>
+    </div>
+
+    <div class="header-right">
+      <button type="button" class="icon-btn" id="quickProfileBtn" aria-label="پروفایل و تنظیمات" title="پروفایل و تنظیمات">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="تغییر حالت روشن و تاریک" title="تغییر تم">
+        <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- صفحه ۱: خوشامدگویی و تکمیل پروفایل اولیه -->
+    <section id="page-onboarding" class="page-section">
+      <div class="onboarding-wrap">
+        <div class="card">
+          <div style="text-align: center; margin-bottom: 18px;">
+            <svg width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="margin: 0 auto 10px;">
+              <rect width="64" height="64" rx="18" fill="#238B68"/>
+              <circle cx="32" cy="34" r="18" fill="#FFFFFF"/>
+              <circle cx="32" cy="34" r="13" stroke="#DDF3E9" stroke-width="2.5"/>
+              <path d="M32 14C39 14 45 19 45 26C38 26 32 21 32 14Z" fill="#DDF3E9"/>
+              <path d="M32 17C26 17 22 21 22 26C27 26 32 22 32 17Z" fill="#F2A65A"/>
+            </svg>
+            <h1 style="font-size: 1.35rem; color: var(--primary);">به «تندرست» خوش آمدید</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
+              دستیار هوشمند مدیریت تغذیه، پایش آب مصرفی و ثبت غذاهای ایرانی. لطفاً مشخصات اولیه خود را وارد کنید.
+            </p>
+          </div>
+
+          <div class="disclaimer-box">
+            <strong>یادآوری سلامت:</strong> اطلاعات و محاسبات این برنامه جنبه آگاهی‌بخشی عمومی دارند و جایگزین مشاوره پزشک یا متخصص تغذیه نیستند. برای افراد زیر ۱۸ سال هیچ‌گونه رژیم محدودکننده یا هدف کاهش وزن ارائه نمی‌شود.
+          </div>
+
+          <form id="onboardingForm" novalidate>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="obName">نام یا نام مستعار (اختیاری)</label>
+                <input type="text" id="obName" class="form-control" maxlength="40" placeholder="مثلاً: سارا" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="obAge">سن (سال) *</label>
+                <input type="number" id="obAge" class="form-control" min="5" max="100" step="1" required placeholder="بین ۵ تا ۱۰۰" />
+                <span class="form-error" id="errObAge">لطفاً سنی بین ۵ تا ۱۰۰ سال وارد کنید.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="obHeight">قد (سانتی‌متر) *</label>
+                <input type="number" id="obHeight" class="form-control" min="50" max="250" step="0.5" required placeholder="مثلاً: ۱۷۰" />
+                <span class="form-error" id="errObHeight">لطفاً قدی بین ۵۰ تا ۲۵۰ سانتی‌متر وارد کنید.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="obWeight">وزن فعلی (کیلوگرم) *</label>
+                <input type="number" id="obWeight" class="form-control" min="10" max="300" step="0.1" required placeholder="مثلاً: ۶۸.۵" />
+                <span class="form-error" id="errObWeight">لطفاً وزنی بین ۱۰ تا ۳۰۰ کیلوگرم وارد کنید.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="obGender">جنسیت (برای محاسبات پایه) *</label>
+                <select id="obGender" class="form-control" required>
+                  <option value="">انتخاب کنید...</option>
+                  <option value="female">زن</option>
+                  <option value="male">مرد</option>
+                </select>
+                <span class="form-error" id="errObGender">لطفاً جنسیت را انتخاب کنید.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="obActivity">میزان فعالیت روزانه *</label>
+                <select id="obActivity" class="form-control" required>
+                  <option value="">انتخاب کنید...</option>
+                  <option value="sedentary">کم‌تحرک (کار پشت میز)</option>
+                  <option value="light">فعالیت سبک (پیاده‌روی روزانه)</option>
+                  <option value="moderate">فعالیت متوسط (ورزش ۳ تا ۵ روز در هفته)</option>
+                  <option value="active">فعالیت زیاد (ورزش منظم و پرتحرک)</option>
+                </select>
+                <span class="form-error" id="errObActivity">لطفاً میزان فعالیت را انتخاب کنید.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="obGoal">هدف استفاده از برنامه *</label>
+              <select id="obGoal" class="form-control" required>
+                <option value="">انتخاب کنید...</option>
+                <option value="awareness">آگاهی از کالری و ارزش غذایی وعده‌ها</option>
+                <option value="balance">تغذیه متعادل و سالم‌خوری روزانه</option>
+                <option value="hydration">نظم‌دهی به مصرف آب و میان‌وعده‌ها</option>
+                <option value="family">ثبت و مدیریت برنامه غذایی خانواده</option>
+              </select>
+              <span class="form-error" id="errObGoal">لطفاً هدف استفاده خود را انتخاب کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="obAllergies">شرایط غذایی یا حساسیت‌ها (اختیاری)</label>
+              <input type="text" id="obAllergies" class="form-control" maxlength="120" placeholder="مثلاً: حساسیت به بادام‌زمینی، عدم تحمل لاکتوز" />
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>ذخیره مشخصات و ورود به برنامه</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحه ۲: داشبورد اصلی -->
+    <section id="page-dashboard" class="page-section">
+      <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, #196B4F 100%); color: #FFFFFF; border: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h1 style="font-size: 1.25rem;" id="dashGreeting">سلام! روز بخیر</h1>
+            <p style="font-size: 0.88rem; opacity: 0.92; margin-top: 4px;" id="dashSubGreeting">وضعیت تغذیه و آب مصرفی امروز شما</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-accent btn-sm" id="dashShortcutAddFood">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>ثبت سریع غذا</span>
+            </button>
+            <button type="button" class="btn btn-sm" style="background: rgba(255,255,255,0.2); color: #FFF;" id="dashShortcutAddWater">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <span>ثبت ۱ لیوان آب</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- کارت‌های شاخص‌های امروز -->
+      <div class="grid-4" style="margin-bottom: 16px;">
+        <div class="stat-box">
+          <div class="stat-label">کالری ثبت‌شده امروز</div>
+          <div class="stat-value" id="dashTotalCal">۰<span class="stat-unit">کیلوکالری</span></div>
+          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;" id="dashEstCalNote">تخمین مرجع: —</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">آب مصرفی امروز</div>
+          <div class="stat-value" id="dashTotalWater">۰<span class="stat-unit">میلی‌لیتر</span></div>
+          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;" id="dashWaterTargetNote">هدف تخمینی: ۲۰۰۰ میلی‌لیتر</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">وعده‌ها و اقلام امروز</div>
+          <div class="stat-value" id="dashMealCount">۰<span class="stat-unit">مورد</span></div>
+          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;" id="dashActiveMeals">بدون وعده ثبت‌شده</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">شاخص توده بدنی (BMI)</div>
+          <div class="stat-value" id="dashBmiVal">—</div>
+          <div style="font-size: 0.76rem; color: var(--primary); margin-top: 4px; font-weight: bold;" id="dashBmiStatus">—</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- درشت‌مغذی‌های امروز -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ترکیب مواد مغذی امروز</h2>
+            <span class="badge" id="dashFiberBadge">فیبر: ۰ گرم</span>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.86rem;">
+              <span>پروتئین</span>
+              <strong id="dashProteinVal">۰ گرم</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="barProtein"></div></div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.86rem;">
+              <span>کربوهیدرات</span>
+              <strong id="dashCarbVal">۰ گرم</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill accent" id="barCarb"></div></div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.86rem;">
+              <span>چربی</span>
+              <strong id="dashFatVal">۰ گرم</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="background-color: #5C8D89;" id="barFat"></div></div>
+          </div>
+
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 12px;">
+            نسبت‌ها بر اساس مجموع گرم درشت‌مغذی‌های ثبت‌شده امروز محاسبه می‌شوند.
+          </p>
+        </div>
+
+        <!-- نمودار خلاصه ۷ روز اخیر -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">روند کالری ۷ روز اخیر</h2>
+            <span style="font-size: 0.78rem; color: var(--text-muted);" id="dashWeeklyAvg">میانگین: ۰ کیلوکالری</span>
+          </div>
+          <div class="chart-wrapper" id="dashWeeklyChart"></div>
+        </div>
+      </div>
+
+      <!-- آخرین فعالیت‌های غذایی -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">آخرین فعالیت‌های ثبت‌شده امروز</h2>
+          <button type="button" class="btn btn-outline btn-sm" data-nav-target="diary">مشاهده کامل دفترچه</button>
+        </div>
+        <div id="dashRecentList"></div>
+      </div>
+    </section>
+
+    <!-- صفحه ۳: دفترچه غذایی -->
+    <section id="page-diary" class="page-section">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">دفترچه غذایی روزانه</h1>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <label for="diaryDateInput" class="form-label" style="margin: 0; font-size: 0.84rem;">تاریخ:</label>
+            <input type="date" id="diaryDateInput" class="form-control" style="width: auto; min-height: 40px;" />
+            <button type="button" class="btn btn-secondary btn-sm" id="diaryTodayBtn">امروز</button>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--surface-alt); padding: 12px; border-radius: 12px;">
+          <div>
+            <span style="font-size: 0.84rem; color: var(--text-muted);">تاریخ انتخابی: </span>
+            <strong id="diaryJalaliLabel">—</strong>
+          </div>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem;">
+            <span>مجموع کالری: <strong id="diaryDayCal" style="color: var(--primary);">۰</strong> کیلوکالری</span>
+            <span>پروتئین: <strong id="diaryDayPro">۰</strong> گ</span>
+            <span>کربوهیدرات: <strong id="diaryDayCarb">۰</strong> گ</span>
+            <span>چربی: <strong id="diaryDayFat">۰</strong> گ</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="mealsContainer"></div>
+    </section>
+
+    <!-- صفحه ۴: بانک غذاهای ایرانی -->
+    <section id="page-foods" class="page-section">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">بانک جامع غذاهای ایرانی</h1>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="openRecipeModalBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>ساخت دستور پخت</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="openCustomFoodModalBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>افزودن غذای اختصاصی</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div>
+            <label for="foodSearchInput" class="form-label">جستجوی فارسی غذا یا مواد اولیه</label>
+            <input type="search" id="foodSearchInput" class="form-control" placeholder="مثلاً: قورمه سبزی، کباب کوبیده، عدسی، نان سنگک..." />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="foodSortSelect" class="form-label">مرتب‌سازی بر اساس</label>
+              <select id="foodSortSelect" class="form-control">
+                <option value="name">نام غذا (الفبا)</option>
+                <option value="cal_desc">بیشترین کالری</option>
+                <option value="cal_asc">کمترین کالری</option>
+                <option value="pro_desc">بیشترین پروتئین</option>
+              </select>
+            </div>
+            <div>
+              <label for="foodFavFilter" class="form-label">فیلتر ویژه</label>
+              <select id="foodFavFilter" class="form-control">
+                <option value="all">همه غذاها</option>
+                <option value="fav">فقط علاقه‌مندی‌ها</option>
+                <option value="custom">فقط غذاهای ساخته‌شده من</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="chip-row" id="foodCategoryChips" role="tablist" aria-label="دسته‌بندی غذاها"></div>
+
+        <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" id="foodResultCount">
+          نمایش غذاها
+        </div>
+
+        <div id="foodBankList"></div>
+      </div>
+    </section>
+
+    <!-- صفحه ۵: مدیریت آب مصرفی -->
+    <section id="page-water" class="page-section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h1 class="card-title">مدیریت آب مصرفی روزانه</h1>
+            <input type="date" id="waterDateInput" class="form-control" style="width: auto; min-height: 40px;" aria-label="انتخاب تاریخ آب مصرفی" />
+          </div>
+
+          <div class="stat-box" style="text-align: center; margin-bottom: 14px;">
+            <div class="stat-label">مجموع آب ثبت‌شده در این روز</div>
+            <div class="stat-value" style="font-size: 1.8rem; color: var(--primary);" id="waterDayTotal">۰ میلی‌لیتر</div>
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;" id="waterDayLiters">معادل ۰ لیتر</div>
+            <div class="progress-track" style="max-width: 340px; margin: 12px auto;">
+              <div class="progress-fill" id="waterProgressBar"></div>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);" id="waterGoalLabel">مقدار مرجع روزانه: ۲۰۰۰ میلی‌لیتر (قابل تنظیم در پروفایل)</div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <span class="form-label">ثبت سریع بر اساس حجم لیوان:</span>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+              <button type="button" class="btn btn-secondary water-quick-btn" data-ml="200">لیوان کوچک (۲۰۰ م‌ل)</button>
+              <button type="button" class="btn btn-primary water-quick-btn" data-ml="250">لیوان استاندارد (۲۵۰ م‌ل)</button>
+              <button type="button" class="btn btn-secondary water-quick-btn" data-ml="500">بطری کوچک (۵۰۰ م‌ل)</button>
+            </div>
+          </div>
+
+          <form id="customWaterForm" style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 150px;">
+              <label for="customWaterMl" class="form-label">مقدار دلخواه (میلی‌لیتر)</label>
+              <input type="number" id="customWaterMl" class="form-control" min="20" max="3000" step="10" placeholder="مثلاً: ۳۳۰" required />
+            </div>
+            <button type="submit" class="btn btn-outline">ثبت مقدار</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">نمودار مصرف آب ۷ روز اخیر</h2>
+          </div>
+          <div class="chart-wrapper" id="waterWeeklyChart"></div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 10px;">
+            توجه: میزان نیاز روزانه به آب بسته به دمای هوا، فعالیت بدنی و شرایط فردی متفاوت است و عدد نمایش‌داده‌شده صرفاً تخمین عمومی است.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">تاریخچه ثبت‌های آب در تاریخ انتخابی</h2>
+        </div>
+        <div id="waterHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- صفحه ۶: گزارش‌ها و نمودارها -->
+    <section id="page-reports" class="page-section">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">گزارش‌ها و تحلیل روند تغذیه</h1>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;" class="no-print">
+            <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">خروجی CSV (اکسل)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="printReportBtn">چاپ / PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="shareReportBtn">اشتراک‌گذاری خلاصه</button>
+          </div>
+        </div>
+
+        <div class="chip-row no-print" id="reportRangeChips">
+          <button type="button" class="chip active" data-range="7">گزارش ۷ روز اخیر</button>
+          <button type="button" class="chip" data-range="30">گزارش ۳۰ روز اخیر</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="stat-box">
+            <div class="stat-label">میانگین کالری روزانه</div>
+            <div class="stat-value" id="repAvgCal">۰<span class="stat-unit">کالری</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">میانگین پروتئین روزانه</div>
+            <div class="stat-value" id="repAvgPro">۰<span class="stat-unit">گرم</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">میانگین آب مصرفی</div>
+            <div class="stat-value" id="repAvgWater">۰<span class="stat-unit">م‌ل</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">روزهای دارای ثبت</div>
+            <div class="stat-value" id="repActiveDays">۰<span class="stat-unit">روز</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">نمودار کالری دریافتی در بازه انتخابی</h2>
+          </div>
+          <div class="chart-wrapper" id="repCalChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">نمودار روند آب مصرفی</h2>
+          </div>
+          <div class="chart-wrapper" id="repWaterChart"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">روند تغییرات وزن ثبت‌شده</h2>
+          </div>
+          <div class="chart-wrapper" id="repWeightChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">میانگین درشت‌مغذی‌ها (گرم در روز)</h2>
+          </div>
+          <div id="repMacroSummary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحه ۷: پروفایل و تنظیمات -->
+    <section id="page-profile" class="page-section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h1 class="card-title">مشخصات فردی و شاخص‌های بدنی</h1>
+          </div>
+
+          <form id="profileEditForm" novalidate>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="profName">نام</label>
+                <input type="text" id="profName" class="form-control" maxlength="40" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profAge">سن (سال)</label>
+                <input type="number" id="profAge" class="form-control" min="5" max="100" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profHeight">قد (سانتی‌متر)</label>
+                <input type="number" id="profHeight" class="form-control" min="50" max="250" step="0.5" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profWeight">وزن فعلی (کیلوگرم)</label>
+                <input type="number" id="profWeight" class="form-control" min="10" max="300" step="0.1" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profGender">جنسیت</label>
+                <select id="profGender" class="form-control">
+                  <option value="female">زن</option>
+                  <option value="male">مرد</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profActivity">سطح فعالیت</label>
+                <select id="profActivity" class="form-control">
+                  <option value="sedentary">کم‌تحرک</option>
+                  <option value="light">فعالیت سبک</option>
+                  <option value="moderate">فعالیت متوسط</option>
+                  <option value="active">فعالیت زیاد</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="profWaterGoal">هدف تخمینی آب روزانه (میلی‌لیتر)</label>
+                <input type="number" id="profWaterGoal" class="form-control" min="500" max="6000" step="50" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profGoal">هدف استفاده</label>
+                <select id="profGoal" class="form-control">
+                  <option value="awareness">آگاهی از کالری و ارزش غذایی</option>
+                  <option value="balance">تغذیه متعادل روزانه</option>
+                  <option value="hydration">مدیریت مصرف آب</option>
+                  <option value="family">مدیریت تغذیه خانواده</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profAllergies">حساسیت‌ها و ملاحظات غذایی</label>
+              <input type="text" id="profAllergies" class="form-control" maxlength="120" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">ذخیره تغییرات پروفایل</button>
+          </form>
+
+          <div class="disclaimer-box" style="margin-top: 16px;" id="bmiDetailedCard"></div>
+        </div>
+
+        <div>
+          <!-- ثبت و تاریخچه وزن -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ثبت و تاریخچه وزن</h2>
+            </div>
+            <form id="addWeightForm" style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px;">
+              <div style="flex: 1; min-width: 120px;">
+                <label for="newWeightVal" class="form-label">وزن جدید (کیلوگرم)</label>
+                <input type="number" id="newWeightVal" class="form-control" min="10" max="300" step="0.1" required placeholder="مثلاً: ۶۷.۸" />
+              </div>
+              <div style="flex: 1; min-width: 130px;">
+                <label for="newWeightDate" class="form-label">تاریخ</label>
+                <input type="date" id="newWeightDate" class="form-control" required />
+              </div>
+              <button type="submit" class="btn btn-secondary">ثبت وزن</button>
+            </form>
+            <div id="weightHistoryList" style="max-height: 220px; overflow-y: auto;"></div>
+          </div>
+
+          <!-- پشتیبان‌گیری، داده‌های نمونه و مدیریت داده‌ها -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">پشتیبان‌گیری و مدیریت داده‌ها</h2>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button type="button" class="btn btn-outline" id="exportJsonBtn">دانلود نسخه پشتیبان (JSON)</button>
+
+              <label class="btn btn-outline" style="cursor: pointer;">
+                <span>بازیابی از فایل پشتیبان (JSON)</span>
+                <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;" />
+              </label>
+
+              <button type="button" class="btn btn-secondary" id="loadSampleDataBtn">بارگذاری داده‌های نمونه آزمایشی (با برچسب نمونه)</button>
+
+              <button type="button" class="btn btn-outline" id="requestNotifBtn">فعال‌سازی یادآور محلی آب و وعده‌ها</button>
+
+              <button type="button" class="btn btn-danger" id="resetAllDataBtn">حذف کامل اطلاعات و بازنشانی برنامه</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ناوبری پایین موبایل -->
+  <nav class="mobile-bottom-nav" id="mobileNav" aria-label="ناوبری پایین">
+    <button type="button" class="mob-nav-btn active" data-page="dashboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>خانه</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-page="diary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>دفترچه</span>
+    </button>
+    <button type="button" class="mob-nav-btn fab-center" data-page="foods">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>افزودن</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-page="water">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      <span>آب</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-page="reports">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>گزارش‌ها</span>
+    </button>
+  </nav>
+
+  <!-- مودال ثبت / ویرایش غذا در دفترچه -->
+  <div class="modal-backdrop" id="logFoodModal" role="dialog" aria-modal="true" aria-labelledby="logFoodModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="card-title" id="logFoodModalTitle">ثبت غذا در دفترچه</h2>
+        <button type="button" class="icon-btn" id="closeLogFoodModal" aria-label="بستن پنجره">✕</button>
+      </div>
+
+      <form id="logFoodForm">
+        <input type="hidden" id="logEditId" />
+        <input type="hidden" id="logFoodId" />
+
+        <div class="stat-box" style="margin-bottom: 12px;">
+          <strong id="logFoodNameDisplay">—</strong>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;" id="logFoodSourceDisplay">—</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="logMealSelect">وعده غذایی</label>
+            <select id="logMealSelect" class="form-control" required>
+              <option value="breakfast">صبحانه</option>
+              <option value="morning_snack">میان‌وعده صبح</option>
+              <option value="lunch">ناهار</option>
+              <option value="evening_snack">میان‌وعده عصر</option>
+              <option value="dinner">شام</option>
+              <option value="night_snack">میان‌وعده شب</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="logDateSelect">تاریخ مصرف</label>
+            <input type="date" id="logDateSelect" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="logUnitSelect">واحد اندازه‌گیری</label>
+            <select id="logUnitSelect" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="logAmountInput">مقدار مصرف</label>
+            <input type="number" id="logAmountInput" class="form-control" min="0.1" max="5000" step="0.1" value="1" required />
+          </div>
+        </div>
+
+        <div class="stat-box" style="margin-bottom: 14px; background-color: var(--secondary);">
+          <div style="display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 6px;">
+            <span>وزن معادل: <strong id="calcGramsDisplay">۱۰۰ گرم</strong></span>
+            <span>کالری: <strong id="calcCalDisplay" style="color: var(--primary);">۰ کیلوکالری</strong></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+            <span id="calcProDisplay">پروتئین: ۰ گ</span>
+            <span id="calcCarbDisplay">کربوهیدرات: ۰ گ</span>
+            <span id="calcFatDisplay">چربی: ۰ گ</span>
+            <span id="calcFibDisplay">فیبر: ۰ گ</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline" id="cancelLogFoodBtn">انصراف</button>
+          <button type="submit" class="btn btn-primary">ثبت در دفترچه</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال افزودن غذای اختصاصی -->
+  <div class="modal-backdrop" id="customFoodModal" role="dialog" aria-modal="true" aria-labelledby="customFoodModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="card-title" id="customFoodModalTitle">افزودن غذای اختصاصی به بانک</h2>
+        <button type="button" class="icon-btn" id="closeCustomFoodModal" aria-label="بستن پنجره">✕</button>
+      </div>
+
+      <form id="customFoodForm">
+        <div class="form-group">
+          <label class="form-label" for="cfName">نام غذا *</label>
+          <input type="text" id="cfName" class="form-control" maxlength="60" required placeholder="مثلاً: خوراک لوبیا سبز خانگی" />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cfCategory">دسته‌بندی *</label>
+            <select id="cfCategory" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfUnitName">نام واحد متداول</label>
+            <input type="text" id="cfUnitName" class="form-control" value="پرس متوسط" maxlength="30" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cfUnitWeight">وزن تقریبی هر واحد (گرم) *</label>
+            <input type="number" id="cfUnitWeight" class="form-control" min="5" max="2000" value="250" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfCal">کالری در ۱۰۰ گرم *</label>
+            <input type="number" id="cfCal" class="form-control" min="0" max="950" step="0.1" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cfPro">پروتئین در ۱۰۰ گرم (گرم) *</label>
+            <input type="number" id="cfPro" class="form-control" min="0" max="100" step="0.1" value="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfCarb">کربوهیدرات در ۱۰۰ گرم (گرم) *</label>
+            <input type="number" id="cfCarb" class="form-control" min="0" max="100" step="0.1" value="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfFat">چربی در ۱۰۰ گرم (گرم) *</label>
+            <input type="number" id="cfFat" class="form-control" min="0" max="100" step="0.1" value="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfFib">فیبر در ۱۰۰ گرم (گرم)</label>
+            <input type="number" id="cfFib" class="form-control" min="0" max="100" step="0.1" value="0" />
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline" id="cancelCustomFoodBtn">انصراف</button>
+          <button type="submit" class="btn btn-primary">ذخیره غذا</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال ساخت دستور پخت ترکیبی -->
+  <div class="modal-backdrop" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="card-title" id="recipeModalTitle">ساخت دستور پخت و محاسبه ارزش غذایی</h2>
+        <button type="button" class="icon-btn" id="closeRecipeModal" aria-label="بستن پنجره">✕</button>
+      </div>
+
+      <form id="recipeForm">
+        <div class="form-group">
+          <label class="form-label" for="recName">نام دستور پخت *</label>
+          <input type="text" id="recName" class="form-control" maxlength="60" required placeholder="مثلاً: املت گوجه و پنیر خانگی" />
+        </div>
+
+        <div style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px;">
+          <div style="flex: 2; min-width: 170px;">
+            <label class="form-label" for="recIngredientSelect">انتخاب ماده اولیه</label>
+            <select id="recIngredientSelect" class="form-control"></select>
+          </div>
+          <div style="flex: 1; min-width: 95px;">
+            <label class="form-label" for="recIngredientGrams">وزن (گرم)</label>
+            <input type="number" id="recIngredientGrams" class="form-control" min="1" max="3000" value="100" />
+          </div>
+          <button type="button" class="btn btn-secondary" id="addRecIngredientBtn">افزودن</button>
+        </div>
+
+        <div id="recipeIngredientsList" style="margin-bottom: 12px;"></div>
+
+        <div class="stat-box" style="margin-bottom: 14px;" id="recipeSummaryBox">
+          مواد اولیه را اضافه کنید تا ارزش غذایی هر ۱۰۰ گرم محاسبه شود.
+        </div>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline" id="cancelRecipeBtn">انصراف</button>
+          <button type="submit" class="btn btn-primary">ثبت دستور پخت در بانک غذا</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال تأیید اختصاصی (جایگزین confirm) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 class="card-title" id="confirmModalTitle">تأیید عملیات</h2>
+      </div>
+      <p id="confirmModalMessage" style="margin-bottom: 18px; font-size: 0.92rem;"></p>
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" id="confirmCancelBtn">انصراف</button>
+        <button type="button" class="btn btn-danger" id="confirmAcceptBtn">تأیید و ادامه</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         ۱. ابزارهای کمکی فارسی، اعداد، تاریخ شمسی و امنیت نمایش متن
+      ===================================================================== */
+      const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+      function toFaDigits(input) {
+        if (input === null || input === undefined) return '';
+        return String(input).replace(/\d/g, d => PERSIAN_DIGITS[Number(d)]);
+      }
+
+      function formatNum(num, decimals = 0) {
+        const val = Number(num);
+        if (!Number.isFinite(val)) return '۰';
+        const fixed = decimals > 0 ? val.toFixed(decimals).replace(/\.0+$/, '') : Math.round(val).toString();
+        return toFaDigits(fixed);
+      }
+
+      // نرمال‌سازی متن فارسی برای جستجوی دقیق (ک و ی عربی، نیم‌فاصله و فاصله اضافه)
+      function normalizePersian(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/\u200c/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
+
+      // تبدیل تاریخ میلادی YYYY-MM-DD به شمسی دقیق
+      function gregorianToJalali(gy, gm, gd) {
+        const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        let gy2 = (gm > 2) ? (gy + 1) : gy;
+        let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+        let jy = -1595 + (33 * Math.floor(days / 12053));
+        days %= 12053;
+        jy += 4 * Math.floor(days / 1461);
+        days %= 1461;
+        if (days > 365) {
+          jy += Math.floor((days - 1) / 365);
+          days = (days - 1) % 365;
+        }
+        let jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+        let jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+        return [jy, jm, jd];
+      }
+
+      const JALALI_MONTHS = [
+        'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+        'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+      ];
+
+      const WEEKDAYS_FA = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function addDaysISO(isoDate, deltaDays) {
+        const parts = isoDate.split('-').map(Number);
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        d.setDate(d.getDate() + deltaDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatJalaliFull(isoDate) {
+        if (!isoDate) return '—';
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        const weekday = WEEKDAYS_FA[dateObj.getDay()];
+        const [jy, jm, jd] = gregorianToJalali(y, m, d);
+        return `${weekday} ${toFaDigits(jd)} ${JALALI_MONTHS[jm - 1]} ${toFaDigits(jy)}`;
+      }
+
+      function formatJalaliShort(isoDate) {
+        if (!isoDate) return '—';
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const [jy, jm, jd] = gregorianToJalali(y, m, d);
+        return `${toFaDigits(jd)}/${toFaDigits(jm)}`;
+      }
+
+      function generateId(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function showToast(message, type = 'info') {
+        const region = document.getElementById('toastRegion');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        const span = document.createElement('span');
+        span.textContent = message;
+        toast.appendChild(span);
+        region.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 3600);
+      }
+
+      // دیالوگ تأیید غیرمسدودکننده
+      function askConfirmation(title, message) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('confirmModal');
+          document.getElementById('confirmModalTitle').textContent = title;
+          document.getElementById('confirmModalMessage').textContent = message;
+          modal.classList.add('open');
+
+          const acceptBtn = document.getElementById('confirmAcceptBtn');
+          const cancelBtn = document.getElementById('confirmCancelBtn');
+
+          function cleanup(result) {
+            modal.classList.remove('open');
+            acceptBtn.removeEventListener('click', onAccept);
+            cancelBtn.removeEventListener('click', onCancel);
+            resolve(result);
+          }
+
+          function onAccept() { cleanup(true); }
+          function onCancel() { cleanup(false); }
+
+          acceptBtn.addEventListener('click', onAccept);
+          cancelBtn.addEventListener('click', onCancel);
+        });
+      }
+
+      /* =====================================================================
+         ۲. بانک اولیه غذاهای ایرانی (دسته‌بندی‌شده، مستند و تفکیک‌شده)
+      ===================================================================== */
+      const FOOD_CATEGORIES = [
+        'همه',
+        'برنج و پلو',
+        'خورشت‌ها',
+        'کباب و غذاهای گوشتی',
+        'غذاهای سنتی',
+        'آش و سوپ',
+        'نان',
+        'لبنیات',
+        'میوه و سبزیجات',
+        'حبوبات',
+        'تنقلات',
+        'شیرینی و دسر',
+        'نوشیدنی‌ها'
+      ];
+
+      const MEAL_LABELS = {
+        breakfast: 'صبحانه',
+        morning_snack: 'میان‌وعده صبح',
+        lunch: 'ناهار',
+        evening_snack: 'میان‌وعده عصر',
+        dinner: 'شام',
+        night_snack: 'میان‌وعده شب'
+      };
+
+      // داده‌های مرجع تغذیه‌ای (مقادیر بر اساس ۱۰۰ گرم ماده آماده مصرف)
+      const INITIAL_IRANIAN_FOODS = [
+        // برنج و پلو
+        { id: 'ir_001', name: 'چلو ساده (برنج آبکش پخته)', category: 'برنج و پلو', cal: 130, pro: 2.4, carb: 28.2, fat: 0.4, fib: 0.4, units: [{ name: 'کفگیر متوسط', grams: 110 }, { name: 'بشقاب کامل', grams: 250 }], source: 'جدول ترکیبات مواد غذایی ایران (تخمینی)', note: 'میزان روغن اضافه‌شده می‌تواند کالری را تغییر دهد.' },
+        { id: 'ir_002', name: 'کته ساده با روغن کم', category: 'برنج و پلو', cal: 145, pro: 2.6, carb: 28.5, fat: 2.1, fib: 0.5, units: [{ name: 'کفگیر متوسط', grams: 115 }, { name: 'بشقاب', grams: 240 }], source: 'جدول ترکیبات غذایی (تخمینی)', note: 'وابسته به میزان کره یا روغن مصرفی.' },
+        { id: 'ir_003', name: 'زرشک‌پلو با مرغ (مخلوط)', category: 'برنج و پلو', cal: 168, pro: 9.8, carb: 21.5, fat: 4.8, fib: 1.1, units: [{ name: 'پرس متوسط', grams: 350 }, { name: 'کفگیر', grams: 120 }], source: 'برآورد دستور پخت خانگی', note: 'ترکیب برنج، زرشک و سینه/ران مرغ پخته.' },
+        { id: 'ir_004', name: 'عدس‌پلو خانگی', category: 'برنج و پلو', cal: 156, pro: 5.4, carb: 26.8, fat: 3.1, fib: 2.8, units: [{ name: 'کفگیر', grams: 120 }, { name: 'بشقاب', grams: 280 }], source: 'برآورد دستور پخت خانگی', note: 'بدون کشمش و گوشت چرخ‌کرده اضافه.' },
+        { id: 'ir_005', name: 'باقالی‌پلو ساده', category: 'برنج و پلو', cal: 148, pro: 4.2, carb: 26.5, fat: 2.7, fib: 2.3, units: [{ name: 'کفگیر', grams: 120 }, { name: 'بشقاب', grams: 260 }], source: 'برآورد دستور پخت خانگی', note: 'ترکیب برنج، باقالی سبز و شوید.' },
+        { id: 'ir_006', name: 'لوبیاپلو با گوشت', category: 'برنج و پلو', cal: 162, pro: 6.5, carb: 24.0, fat: 4.4, fib: 2.1, units: [{ name: 'کفگیر', grams: 125 }, { name: 'بشقاب', grams: 300 }], source: 'برآورد دستور پخت خانگی', note: 'مقادیر بسته به میزان روغن و گوشت متغیر است.' },
+        { id: 'ir_007', name: 'ته‌دیگ برنجی', category: 'برنج و پلو', cal: 245, pro: 3.1, carb: 38.0, fat: 8.9, fib: 0.7, units: [{ name: 'تکه متوسط', grams: 50 }], source: 'برآورد غذایی (تخمینی)', note: 'دارای چربی بالاتر نسبت به برنج ساده.' },
+        { id: 'ir_008', name: 'سبزی‌پلو ساده', category: 'برنج و پلو', cal: 138, pro: 2.7, carb: 26.4, fat: 2.2, fib: 1.5, units: [{ name: 'کفگیر', grams: 115 }, { name: 'بشقاب', grams: 250 }], source: 'برآورد دستور پخت خانگی', note: 'حاوی سبزی معطر پلو.' },
+
+        // خورشت‌ها
+        { id: 'ir_009', name: 'خورشت قورمه‌سبزی با گوشت', category: 'خورشت‌ها', cal: 152, pro: 8.4, carb: 8.6, fat: 9.5, fib: 3.2, units: [{ name: 'ملاقه متوسط', grams: 130 }, { name: 'کاسه خورشت‌خوری', grams: 220 }], source: 'برآورد دستور پخت سنتی', note: 'میزان روغن سرخ‌کردن سبزی در کالری نهایی بسیار مؤثر است.' },
+        { id: 'ir_010', name: 'خورشت قیمه سیب‌زمینی', category: 'خورشت‌ها', cal: 158, pro: 8.1, carb: 11.4, fat: 8.9, fib: 2.7, units: [{ name: 'ملاقه متوسط', grams: 130 }, { name: 'کاسه خورشت‌خوری', grams: 220 }], source: 'برآورد دستور پخت سنتی', note: 'شامل لپه، گوشت و مقدار متوسط سیب‌زمینی سرخ‌شده.' },
+        { id: 'ir_011', name: 'خورشت فسنجان با مرغ', category: 'خورشت‌ها', cal: 235, pro: 9.6, carb: 9.2, fat: 18.2, fib: 2.1, units: [{ name: 'ملاقه متوسط', grams: 130 }, { name: 'کاسه خورشت‌خوری', grams: 200 }], source: 'برآورد دستور پخت سنتی', note: 'به دلیل گردو و رب انار انرژی بالایی دارد.' },
+        { id: 'ir_012', name: 'خورشت کرفس با گوشت', category: 'خورشت‌ها', cal: 128, pro: 7.9, carb: 6.2, fat: 8.0, fib: 2.4, units: [{ name: 'ملاقه متوسط', grams: 130 }, { name: 'کاسه خورشت‌خوری', grams: 220 }], source: 'برآورد دستور پخت خانگی', note: 'کم‌کالری‌تر از قورمه‌سبزی.' },
+        { id: 'ir_013', name: 'خورشت بادمجان با گوشت', category: 'خورشت‌ها', cal: 146, pro: 7.5, carb: 8.1, fat: 9.4, fib: 2.6, units: [{ name: 'ملاقه متوسط', grams: 135 }, { name: 'کاسه خورشت‌خوری', grams: 220 }], source: 'برآورد دستور پخت خانگی', note: 'بادمجان سرخ‌شده روغن بیشتری جذب می‌کند.' },
+        { id: 'ir_014', name: 'خورشت آلو اسفناج', category: 'خورشت‌ها', cal: 134, pro: 8.2, carb: 9.5, fat: 7.1, fib: 2.9, units: [{ name: 'ملاقه متوسط', grams: 130 }], source: 'برآورد دستور پخت خانگی', note: 'منبع خوب آهن و فیبر گیاهی.' },
+
+        // کباب و غذاهای گوشتی
+        { id: 'ir_015', name: 'کباب کوبیده گوسفندی و گوساله', category: 'کباب و غذاهای گوشتی', cal: 265, pro: 17.5, carb: 2.2, fat: 20.6, fib: 0.3, units: [{ name: 'یک سیخ متوسط', grams: 110 }], source: 'جدول ترکیبات غذایی (تخمینی)', note: 'چربی گوشت کوبیده متغیر است.' },
+        { id: 'ir_016', name: 'جوجه‌کباب سینه مرغ بدون استخوان', category: 'کباب و غذاهای گوشتی', cal: 162, pro: 24.8, carb: 1.5, fat: 6.1, fib: 0.2, units: [{ name: 'یک سیخ کامل', grams: 180 }, { name: 'تکه متوسط', grams: 30 }], source: 'جدول ترکیبات غذایی', note: 'سرشار از پروتئین با چربی کنترل‌شده.' },
+        { id: 'ir_017', name: 'کباب برگ گوساله', category: 'کباب و غذاهای گوشتی', cal: 215, pro: 25.4, carb: 0.8, fat: 12.1, fib: 0.1, units: [{ name: 'یک سیخ کامل', grams: 170 }], source: 'جدول ترکیبات غذایی', note: 'بدون کره اضافه‌شده روی کباب.' },
+        { id: 'ir_018', name: 'سینه مرغ آب‌پز یا گریل', category: 'کباب و غذاهای گوشتی', cal: 151, pro: 29.0, carb: 0.0, fat: 3.4, fib: 0.0, units: [{ name: 'یک تکه متوسط', grams: 120 }], source: 'مرجع استاندارد تغذیه', note: 'بدون پوست و روغن اضافه.' },
+        { id: 'ir_019', name: 'ماهی قزل‌آلا کبابی یا فرپز', category: 'کباب و غذاهای گوشتی', cal: 168, pro: 22.5, carb: 0.0, fat: 8.2, fib: 0.0, units: [{ name: 'یک فیله متوسط', grams: 150 }], source: 'مرجع استاندارد تغذیه', note: 'حاوی اسیدهای چرب مفید امگا ۳.' },
+        { id: 'ir_020', name: 'کتلت گوشت و سیب‌زمینی سرخ‌شده', category: 'کباب و غذاهای گوشتی', cal: 228, pro: 10.4, carb: 18.5, fat: 12.6, fib: 1.8, units: [{ name: 'یک عدد متوسط', grams: 75 }], source: 'برآورد دستور پخت خانگی', note: 'میزان روغن جذب‌شده در سرخ‌کردن متغیر است.' },
+
+        // غذاهای سنتی
+        { id: 'ir_021', name: 'آبگوشت (دیزی) سنتی', category: 'غذاهای سنتی', cal: 142, pro: 7.8, carb: 11.2, fat: 7.4, fib: 2.5, units: [{ name: 'یک کاسه کامل (گوشت و حبوبات و آب)', grams: 400 }], source: 'برآورد دستور پخت سنتی', note: 'بدون احتساب نان تیلیت‌شده.' },
+        { id: 'ir_022', name: 'کشک بادمجان خانگی', category: 'غذاهای سنتی', cal: 148, pro: 5.9, carb: 9.4, fat: 9.8, fib: 3.1, units: [{ name: 'پیش‌دستی متوسط', grams: 180 }], source: 'برآورد دستور پخت سنتی', note: 'شامل بادمجان، کشک، سیر و مقدار کم گردو.' },
+        { id: 'ir_023', name: 'میرزاقاسمی شمالی', category: 'غذاهای سنتی', cal: 118, pro: 4.6, carb: 7.8, fat: 7.6, fib: 2.7, units: [{ name: 'پیش‌دستی متوسط', grams: 180 }], source: 'برآورد دستور پخت سنتی', note: 'ترکیب بادمجان کبابی، گوجه، سیر و تخم‌مرغ.' },
+        { id: 'ir_024', name: 'کوکو سبزی خانگی', category: 'غذاهای سنتی', cal: 175, pro: 6.8, carb: 8.2, fat: 12.8, fib: 2.9, units: [{ name: 'یک برش مثلثی', grams: 90 }], source: 'برآورد دستور پخت خانگی', note: 'غنی از سبزیجات و تخم‌مرغ.' },
+        { id: 'ir_025', name: 'کوکو سیب‌زمینی', category: 'غذاهای سنتی', cal: 192, pro: 4.5, carb: 21.0, fat: 10.1, fib: 1.9, units: [{ name: 'یک عدد متوسط', grams: 85 }], source: 'برآورد دستور پخت خانگی', note: 'وابسته به میزان روغن سرخ‌کردن.' },
+        { id: 'ir_026', name: 'دلمه برگ مو با برنج و گوشت', category: 'غذاهای سنتی', cal: 154, pro: 6.2, carb: 18.4, fat: 6.1, fib: 2.2, units: [{ name: 'یک عدد متوسط', grams: 45 }], source: 'برآورد دستور پخت خانگی', note: 'مقدار تقریبی برای دلمه خانگی.' },
+        { id: 'ir_027', name: 'حلیم گندم و گوشت (بدون شکر)', category: 'غذاهای سنتی', cal: 116, pro: 6.9, carb: 15.2, fat: 3.1, fib: 1.6, units: [{ name: 'یک کاسه صبحانه', grams: 250 }], source: 'جدول ترکیبات غذایی', note: 'شکر و روغن اضافه‌شده روی حلیم جداگانه محاسبه شود.' },
+        { id: 'ir_028', name: 'املت گوجه و تخم‌مرغ خانگی', category: 'غذاهای سنتی', cal: 136, pro: 7.4, carb: 4.2, fat: 9.9, fib: 0.9, units: [{ name: 'یک پرس تک‌نفره', grams: 200 }], source: 'برآورد دستور پخت خانگی', note: 'با ۲ عدد تخم‌مرغ و گوجه تازه.' },
+        { id: 'ir_029', name: 'نیمرو با روغن کم', category: 'غذاهای سنتی', cal: 196, pro: 13.2, carb: 0.8, fat: 15.3, fib: 0.0, units: [{ name: 'یک عدد تخم‌مرغ', grams: 60 }], source: 'مرجع استاندارد تغذیه', note: 'منبع کامل پروتئین.' },
+        { id: 'ir_030', name: 'تخم‌مرغ آب‌پز کامل', category: 'غذاهای سنتی', cal: 155, pro: 12.6, carb: 1.1, fat: 10.6, fib: 0.0, units: [{ name: 'یک عدد متوسط', grams: 55 }], source: 'مرجع استاندارد تغذیه', note: 'پخته بدون روغن.' },
+
+        // آش و سوپ
+        { id: 'ir_031', name: 'آش رشته سنتی با کشک', category: 'آش و سوپ', cal: 112, pro: 4.8, carb: 16.5, fat: 3.1, fib: 2.8, units: [{ name: 'یک کاسه متوسط', grams: 300 }], source: 'برآورد دستور پخت سنتی', note: 'پیازداغ و نعناداغ زیاد کالری را افزایش می‌دهد.' },
+        { id: 'ir_032', name: 'عدسی خانگی', category: 'آش و سوپ', cal: 104, pro: 6.4, carb: 15.8, fat: 1.7, fib: 4.2, units: [{ name: 'یک کاسه متوسط', grams: 260 }], source: 'برآورد دستور پخت خانگی', note: 'سرشار از فیبر و پروتئین گیاهی.' },
+        { id: 'ir_033', name: 'سوپ جو و مرغ خانگی', category: 'آش و سوپ', cal: 78, pro: 4.5, carb: 10.8, fat: 1.8, fib: 1.9, units: [{ name: 'یک کاسه متوسط', grams: 280 }], source: 'برآورد دستور پخت خانگی', note: 'سبک و مناسب وعده شام یا پیش‌غذا.' },
+        { id: 'ir_034', name: 'آش شله‌قلمکار', category: 'آش و سوپ', cal: 128, pro: 6.7, carb: 15.4, fat: 4.4, fib: 2.6, units: [{ name: 'یک کاسه متوسط', grams: 300 }], source: 'برآورد دستور پخت سنتی', note: 'حاوی حبوبات و گوشت ریش‌شده.' },
+
+        // نان
+        { id: 'ir_035', name: 'نان سنگک سنتی', category: 'نان', cal: 258, pro: 8.6, carb: 51.5, fat: 1.4, fib: 3.8, units: [{ name: 'یک کف دست (۳۰ گرم)', grams: 30 }, { name: 'یک برش متوسط', grams: 75 }], source: 'جدول ترکیبات مواد غذایی ایران', note: 'دارای سبوس و فیبر بیشتر نسبت به نان سفید.' },
+        { id: 'ir_036', name: 'نان بربری سنتی', category: 'نان', cal: 272, pro: 8.4, carb: 55.2, fat: 1.5, fib: 2.4, units: [{ name: 'یک کف دست (۳۰ گرم)', grams: 30 }, { name: 'یک برش متوسط', grams: 80 }], source: 'جدول ترکیبات مواد غذایی ایران', note: 'نان سنتی رایج صبحانه.' },
+        { id: 'ir_037', name: 'نان لواش سنتی', category: 'نان', cal: 285, pro: 8.9, carb: 58.0, fat: 1.3, fib: 2.1, units: [{ name: 'یک برگ کامل', grams: 45 }, { name: 'یک کف دست', grams: 25 }], source: 'جدول ترکیبات مواد غذایی ایران', note: 'وزن کم در هر برگ اما تراکم کالری بالا.' },
+        { id: 'ir_038', name: 'نان تافتون', category: 'نان', cal: 278, pro: 8.7, carb: 56.4, fat: 1.4, fib: 2.3, units: [{ name: 'یک کف دست', grams: 30 }, { name: 'نصف قرص نان', grams: 70 }], source: 'جدول ترکیبات مواد غذایی ایران', note: 'نان مسطح سنتی.' },
+        { id: 'ir_039', name: 'نان تست سبوس‌دار', category: 'نان', cal: 248, pro: 9.5, carb: 44.5, fat: 3.2, fib: 5.4, units: [{ name: 'یک برش استاندارد', grams: 32 }], source: 'برچسب تغذیه‌ای استاندارد', note: 'منبع خوب فیبر غذایی.' },
+
+        // لبنیات
+        { id: 'ir_040', name: 'پنیر سفید ایرانی (فراپالایش یا لیقوان کم‌چرب)', category: 'لبنیات', cal: 215, pro: 14.5, carb: 2.4, fat: 16.2, fib: 0.0, units: [{ name: 'یک قوطی کبریت', grams: 30 }], source: 'جدول ترکیبات غذایی', note: 'منبع کلسیم و پروتئین.' },
+        { id: 'ir_041', name: 'ماست کم‌چرب (۱.۵ درصد)', category: 'لبنیات', cal: 56, pro: 4.3, carb: 6.1, fat: 1.5, fib: 0.0, units: [{ name: 'یک کاسه ماست‌خوری', grams: 150 }, { name: 'یک لیوان', grams: 240 }], source: 'مرجع استاندارد تغذیه', note: 'مناسب همراه غذا و میان‌وعده.' },
+        { id: 'ir_042', name: 'ماست پرچرب', category: 'لبنیات', cal: 84, pro: 3.9, carb: 5.5, fat: 5.0, fib: 0.0, units: [{ name: 'یک کاسه ماست‌خوری', grams: 150 }], source: 'مرجع استاندارد تغذیه', note: 'دارای چربی بالاتر.' },
+        { id: 'ir_043', name: 'شیر کم‌چرب پاستوریزه', category: 'لبنیات', cal: 46, pro: 3.4, carb: 4.9, fat: 1.5, fib: 0.0, units: [{ name: 'یک لیوان استاندارد', grams: 240 }], source: 'مرجع استاندارد تغذیه', note: 'منبع کلسیم، پروتئین و ویتامین B2.' },
+        { id: 'ir_044', name: 'دوغ سنتی بدون گاز', category: 'لبنیات', cal: 28, pro: 1.8, carb: 2.6, fat: 1.1, fib: 0.0, units: [{ name: 'یک لیوان استاندارد', grams: 240 }], source: 'جدول ترکیبات غذایی ایران', note: 'نوشیدنی کم‌کالری؛ به میزان نمک توجه شود.' },
+        { id: 'ir_045', name: 'کره پاستوریزه حیوانی', category: 'لبنیات', cal: 717, pro: 0.8, carb: 0.1, fat: 81.0, fib: 0.0, units: [{ name: 'یک بسته تک‌نفره', grams: 10 }, { name: 'یک قاشق چای‌خوری', grams: 5 }], source: 'مرجع استاندارد تغذیه', note: 'بسیار پرانرژی؛ مصرف متعادل توصیه می‌شود.' },
+
+        // میوه و سبزیجات
+        { id: 'ir_046', name: 'سیب درختی تازه', category: 'میوه و سبزیجات', cal: 52, pro: 0.3, carb: 13.8, fat: 0.2, fib: 2.4, units: [{ name: 'یک عدد متوسط', grams: 150 }], source: 'مرجع استاندارد تغذیه', note: 'میوه سرشار از فیبر پکتین.' },
+        { id: 'ir_047', name: 'موز رسیده', category: 'میوه و سبزیجات', cal: 89, pro: 1.1, carb: 22.8, fat: 0.3, fib: 2.6, units: [{ name: 'یک عدد متوسط', grams: 120 }], source: 'مرجع استاندارد تغذیه', note: 'منبع پتاسیم و انرژی سریع.' },
+        { id: 'ir_048', name: 'پرتقال تازه', category: 'میوه و سبزیجات', cal: 47, pro: 0.9, carb: 11.8, fat: 0.1, fib: 2.4, units: [{ name: 'یک عدد متوسط', grams: 160 }], source: 'مرجع استاندارد تغذیه', note: 'غنی از ویتامین C.' },
+        { id: 'ir_049', name: 'خیار تازه', category: 'میوه و سبزیجات', cal: 15, pro: 0.7, carb: 3.6, fat: 0.1, fib: 0.5, units: [{ name: 'یک عدد متوسط', grams: 100 }], source: 'مرجع استاندارد تغذیه', note: 'بسیار کم‌کالری و آبرسان.' },
+        { id: 'ir_050', name: 'گوجه‌فرنگی تازه', category: 'میوه و سبزیجات', cal: 18, pro: 0.9, carb: 3.9, fat: 0.2, fib: 1.2, units: [{ name: 'یک عدد متوسط', grams: 120 }], source: 'مرجع استاندارد تغذیه', note: 'حاوی لیکوپن و آنتی‌اکسیدان.' },
+        { id: 'ir_051', name: 'سالاد شیرازی (بدون سس چرب)', category: 'میوه و سبزیجات', cal: 24, pro: 0.8, carb: 4.5, fat: 0.4, fib: 1.3, units: [{ name: 'یک کاسه سالادخوری', grams: 160 }], source: 'برآورد دستور پخت خانگی', note: 'با آبغوره یا آبلیمو و مقدار خیلی کم روغن زیتون.' },
+        { id: 'ir_052', name: 'سبزی خوردن تازه', category: 'میوه و سبزیجات', cal: 26, pro: 1.8, carb: 4.4, fat: 0.3, fib: 2.8, units: [{ name: 'یک بشقاب پیش‌دستی', grams: 70 }], source: 'جدول ترکیبات غذایی ایران', note: 'ترکیب ریحان، تره، تربچه و نعناع.' },
+        { id: 'ir_053', name: 'خرما مضافتی', category: 'میوه و سبزیجات', cal: 277, pro: 1.8, carb: 75.0, fat: 0.2, fib: 6.7, units: [{ name: 'یک عدد متوسط', grams: 12 }, { name: 'سه عدد', grams: 36 }], source: 'مرجع استاندارد تغذیه', note: 'جایگزین طبیعی قند همراه چای.' },
+        { id: 'ir_054', name: 'هندوانه تازه', category: 'میوه و سبزیجات', cal: 30, pro: 0.6, carb: 7.6, fat: 0.2, fib: 0.4, units: [{ name: 'یک قاچ متوسط', grams: 250 }], source: 'مرجع استاندارد تغذیه', note: 'حاوی بیش از ۹۰ درصد آب.' },
+        { id: 'ir_055', name: 'انار دانه شده', category: 'میوه و سبزیجات', cal: 83, pro: 1.7, carb: 18.7, fat: 1.2, fib: 4.0, units: [{ name: 'یک پیاله', grams: 130 }], source: 'مرجع استاندارد تغذیه', note: 'سرشار از پلی‌فنول‌ها و فیبر.' },
+
+        // حبوبات
+        { id: 'ir_056', name: 'عدس پخته ساده', category: 'حبوبات', cal: 116, pro: 9.0, carb: 20.1, fat: 0.4, fib: 7.9, units: [{ name: 'نصف لیوان پخته', grams: 100 }], source: 'مرجع استاندارد تغذیه', note: 'منبع عالی پروتئین گیاهی و آهن.' },
+        { id: 'ir_057', name: 'نخود پخته ساده', category: 'حبوبات', cal: 164, pro: 8.9, carb: 27.4, fat: 2.6, fib: 7.6, units: [{ name: 'نصف لیوان پخته', grams: 85 }], source: 'مرجع استاندارد تغذیه', note: 'مناسب سالاد و خوراک‌ها.' },
+        { id: 'ir_058', name: 'لوبیا چیتی پخته ساده', category: 'حبوبات', cal: 143, pro: 9.0, carb: 26.2, fat: 0.7, fib: 9.0, units: [{ name: 'نصف لیوان پخته', grams: 90 }], source: 'مرجع استاندارد تغذیه', note: 'فیبر بسیار بالا.' },
+
+        // تنقلات
+        { id: 'ir_059', name: 'مغز گردو', category: 'تنقلات', cal: 654, pro: 15.2, carb: 13.7, fat: 65.2, fib: 6.7, units: [{ name: 'یک عدد کامل (دو نیمه)', grams: 5 }, { name: 'سه عدد کامل', grams: 15 }], source: 'مرجع استاندارد تغذیه', note: 'سرشار از امگا ۳ و انرژی متراکم.' },
+        { id: 'ir_060', name: 'بادام درختی خام', category: 'تنقلات', cal: 579, pro: 21.2, carb: 21.6, fat: 49.9, fib: 12.5, units: [{ name: '۱۰ عدد بادام', grams: 12 }], source: 'مرجع استاندارد تغذیه', note: 'میان‌وعده مغذی و سیرکننده.' },
+        { id: 'ir_061', name: 'پسته خام یا بوداده کم‌نمک', category: 'تنقلات', cal: 562, pro: 20.2, carb: 27.2, fat: 45.3, fib: 10.6, units: [{ name: '۱۵ عدد با پوست', grams: 15 }], source: 'مرجع استاندارد تغذیه', note: 'وزن خوراکی مغز محاسبه شود.' },
+        { id: 'ir_062', name: 'تخمه آفتابگردان با پوست', category: 'تنقلات', cal: 340, pro: 12.0, carb: 11.5, fat: 29.5, fib: 5.0, units: [{ name: 'یک مشت کوچک', grams: 30 }], source: 'برآورد غذایی', note: 'محاسبه بر اساس وزن کل همراه پوست.' },
+
+        // شیرینی و دسر
+        { id: 'ir_063', name: 'شله‌زرد سنتی', category: 'شیرینی و دسر', cal: 142, pro: 1.9, carb: 30.8, fat: 1.4, fib: 0.6, units: [{ name: 'یک پیاله کوچک', grams: 150 }], source: 'برآورد دستور پخت سنتی', note: 'دارای شکر؛ مصرف متعادل توصیه می‌شود.' },
+        { id: 'ir_064', name: 'فرنی آرد برنج و شیر', category: 'شیرینی و دسر', cal: 115, pro: 3.1, carb: 20.5, fat: 2.2, fib: 0.2, units: [{ name: 'یک پیاله', grams: 160 }], source: 'برآورد دستور پخت خانگی', note: 'دسر سبک خانگی.' },
+        { id: 'ir_065', name: 'گز آردی یا لقمه‌ای', category: 'شیرینی و دسر', cal: 410, pro: 4.5, carb: 76.0, fat: 9.5, fib: 1.8, units: [{ name: 'یک عدد لقمه', grams: 22 }], source: 'جدول ترکیبات غذایی ایران', note: 'شیرینی سنتی اصفهان.' },
+        { id: 'ir_066', name: 'سوهان کنجدی یا عسلی', category: 'شیرینی و دسر', cal: 515, pro: 7.2, carb: 56.0, fat: 29.0, fib: 2.4, units: [{ name: 'یک تکه کوچک', grams: 25 }], source: 'جدول ترکیبات غذایی ایران', note: 'بسیار پرانرژی.' },
+        { id: 'ir_067', name: 'عسل طبیعی', category: 'شیرینی و دسر', cal: 304, pro: 0.3, carb: 82.4, fat: 0.0, fib: 0.2, units: [{ name: 'یک قاشق مرباخوری', grams: 10 }, { name: 'یک قاشق غذاخوری', grams: 21 }], source: 'مرجع استاندارد تغذیه', note: 'قند طبیعی.' },
+
+        // نوشیدنی‌ها
+        { id: 'ir_068', name: 'چای سیاه یا سبز دم‌کرده (بدون قند)', category: 'نوشیدنی‌ها', cal: 1, pro: 0.0, carb: 0.2, fat: 0.0, fib: 0.0, units: [{ name: 'یک استکان', grams: 120 }, { name: 'یک لیوان', grams: 220 }], source: 'مرجع استاندارد تغذیه', note: 'بدون کالری در صورت عدم افزودن قند یا شکر.' },
+        { id: 'ir_069', name: 'قند حبه سفید', category: 'نوشیدنی‌ها', cal: 387, pro: 0.0, carb: 99.8, fat: 0.0, fib: 0.0, units: [{ name: 'یک حبه قند', grams: 3 }, { name: 'دو حبه قند', grams: 6 }], source: 'مرجع استاندارد تغذیه', note: 'قند ساده.' },
+        { id: 'ir_070', name: 'شربت خاکشیر و تخم شربتی کم‌شیرین', category: 'نوشیدنی‌ها', cal: 42, pro: 0.5, carb: 9.8, fat: 0.3, fib: 1.2, units: [{ name: 'یک لیوان استاندارد', grams: 250 }], source: 'برآورد خانگی', note: 'خنک‌کننده و حاوی فیبر محلول.' },
+        { id: 'ir_071', name: 'آب پرتقال طبیعی خانگی', category: 'نوشیدنی‌ها', cal: 45, pro: 0.7, carb: 10.4, fat: 0.2, fib: 0.2, units: [{ name: 'یک لیوان استاندارد', grams: 240 }], source: 'مرجع استاندارد تغذیه', note: 'فیبر کمتری نسبت به میوه کامل دارد.' }
+      ];
+
+      /* =====================================================================
+         ۳. لایه ذخیره‌سازی پایدار با IndexedDB و LocalStorage (نسخه‌بندی‌شده)
+      ===================================================================== */
+      const DB_NAME = 'tandorost_db_v1';
+      const DB_VERSION = 1;
+      const LS_KEYS = {
+        theme: 'tandorost_v1_theme',
+        selectedCategory: 'tandorost_v1_food_cat'
+      };
+
+      let dbInstance = null;
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          if (dbInstance) {
+            resolve(dbInstance);
+            return;
+          }
+          if (!window.indexedDB) {
+            reject(new Error('مرورگر از IndexedDB پشتیبانی نمی‌کند.'));
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+
+          req.onupgradeneeded = function (event) {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains('profile')) {
+              db.createObjectStore('profile', { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains('foods')) {
+              db.createObjectStore('foods', { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains('foodLogs')) {
+              const store = db.createObjectStore('foodLogs', { keyPath: 'id' });
+              store.createIndex('date', 'date', { unique: false });
+            }
+            if (!db.objectStoreNames.contains('waterLogs')) {
+              const store = db.createObjectStore('waterLogs', { keyPath: 'id' });
+              store.createIndex('date', 'date', { unique: false });
+            }
+            if (!db.objectStoreNames.contains('weightLogs')) {
+              db.createObjectStore('weightLogs', { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains('favorites')) {
+              db.createObjectStore('favorites', { keyPath: 'foodId' });
+            }
+          };
+
+          req.onsuccess = function (event) {
+            dbInstance = event.target.result;
+            resolve(dbInstance);
+          };
+
+          req.onerror = function () {
+            reject(new Error('خطا در باز کردن پایگاه داده محلی'));
+          };
+        });
+      }
+
+      async function dbGetAll(storeName) {
+        const db = await openDatabase();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const store = tx.objectStore(storeName);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbPut(storeName, item) {
+        const db = await openDatabase();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.put(item);
+          req.onsuccess = () => resolve(item);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbDelete(storeName, key) {
+        const db = await openDatabase();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.delete(key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbClearStore(storeName) {
+        const db = await openDatabase();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.clear();
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      /* =====================================================================
+         ۴. وضعیت سراسری برنامه (Application State)
+      ===================================================================== */
+      const state = {
+        profile: null,
+        customFoods: [],
+        foodLogs: [],
+        waterLogs: [],
+        weightLogs: [],
+        favorites: new Set(),
+        selectedDiaryDate: getTodayISO(),
+        selectedWaterDate: getTodayISO(),
+        selectedCategory: 'همه',
+        reportRangeDays: 7,
+        recipeIngredients: []
+      };
+
+      function getAllFoods() {
+        return [...INITIAL_IRANIAN_FOODS, ...state.customFoods];
+      }
+
+      function getFoodById(id) {
+        return getAllFoods().find(f => f.id === id) || null;
+      }
+
+      /* =====================================================================
+         ۵. محاسبات علمی و ایمن (BMI، کالری، مواد مغذی و محدودیت‌های سنی)
+      ===================================================================== */
+      function calculateBMIInfo(profile) {
+        if (!profile || !profile.height || !profile.weight || !profile.age) {
+          return { bmi: null, label: 'نامشخص', advice: '' };
+        }
+        const hMeters = Number(profile.height) / 100;
+        const bmi = Number(profile.weight) / (hMeters * hMeters);
+        const age = Number(profile.age);
+
+        // تفکیک زیر ۱۸ سال از بزرگسالان طبق الزامات تخصصی
+        if (age < 18) {
+          return {
+            bmi: bmi,
+            isYouth: true,
+            label: 'نوجوان (پایش رشد سنی)',
+            advice: 'برای افراد زیر ۱۸ سال، شاخص توده بدنی باید بر اساس نمودارهای صدک رشد متناسب با سن و جنس توسط پزشک یا کارشناس تغذیه تفسیر شود. در این سن تمرکز بر تنوع غذایی، رشد سالم و فعالیت بدنی است و هیچ رژیم محدودکننده‌ای توصیه نمی‌شود.'
+          };
+        }
+
+        let label = '';
+        if (bmi < 18.5) label = 'کمتر از محدوده متعادل';
+        else if (bmi < 25) label = 'در محدوده متعادل';
+        else if (bmi < 30) label = 'بالاتر از محدوده متعادل';
+        else label = 'نیازمند توجه و مشورت تخصصی';
+
+        return {
+          bmi: bmi,
+          isYouth: false,
+          label: label,
+          advice: 'این شاخص یک معیار غربالگری عمومی برای بزرگسالان است و توده عضلانی یا ترکیب بدنی را به‌تنهایی مشخص نمی‌کند. تخمین‌های انرژی نمایش‌داده‌شده در برنامه صرفاً جهت آگاهی عمومی هستند.'
+        };
+      }
+
+      function estimateReferenceCalories(profile) {
+        if (!profile || Number(profile.age) < 18) return null;
+        const w = Number(profile.weight);
+        const h = Number(profile.height);
+        const a = Number(profile.age);
+        const bmr = profile.gender === 'male'
+          ? (10 * w + 6.25 * h - 5 * a + 5)
+          : (10 * w + 6.25 * h - 5 * a - 161);
+        const mult = {
+          sedentary: 1.2,
+          light: 1.375,
+          moderate: 1.55,
+          active: 1.725
+        }[profile.activity] || 1.3;
+        return Math.round(bmr * mult);
+      }
+
+      function computeFoodNutrition(food, grams) {
+        const g = Number(grams) || 0;
+        return {
+          grams: g,
+          cal: (g * food.cal) / 100,
+          pro: (g * food.pro) / 100,
+          carb: (g * food.carb) / 100,
+          fat: (g * food.fat) / 100,
+          fib: (g * (food.fib || 0)) / 100
+        };
+      }
+
+      /* =====================================================================
+         ۶. ناوبری بین صفحات و مدیریت تم
+      ===================================================================== */
+      function navigateTo(pageId) {
+        if (!state.profile && pageId !== 'onboarding') {
+          pageId = 'onboarding';
+        }
+
+        document.querySelectorAll('.page-section').forEach(sec => {
+          sec.classList.toggle('active', sec.id === `page-${pageId}`);
+        });
+
+        document.querySelectorAll('#desktopNav .nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.page === pageId);
+        });
+
+        document.querySelectorAll('#mobileNav .mob-nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.page === pageId);
+        });
+
+        if (pageId === 'dashboard') renderDashboard();
+        if (pageId === 'diary') renderDiary();
+        if (pageId === 'foods') renderFoodBank();
+        if (pageId === 'water') renderWaterPage();
+        if (pageId === 'reports') renderReportsPage();
+        if (pageId === 'profile') renderProfilePage();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setupTheme() {
+        const toggleBtn = document.getElementById('themeToggleBtn');
+        toggleBtn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem(LS_KEYS.theme, next);
+          } catch (e) {}
+          showToast(next === 'dark' ? 'حالت تاریک فعال شد.' : 'حالت روشن فعال شد.');
+        });
+      }
+
+      /* =====================================================================
+         ۷. رندر داشبورد اصلی
+      ===================================================================== */
+      function renderDashboard() {
+        const today = getTodayISO();
+        const p = state.profile;
+        const namePart = p && p.name ? ` ${p.name} عزیز` : '';
+        document.getElementById('dashGreeting').textContent = `سلام${namePart}! روز بخیر`;
+
+        const todayLogs = state.foodLogs.filter(l => l.date === today);
+        let totalCal = 0, totalPro = 0, totalCarb = 0, totalFat = 0, totalFib = 0;
+        const usedMeals = new Set();
+
+        todayLogs.forEach(item => {
+          totalCal += Number(item.cal) || 0;
+          totalPro += Number(item.pro) || 0;
+          totalCarb += Number(item.carb) || 0;
+          totalFat += Number(item.fat) || 0;
+          totalFib += Number(item.fib) || 0;
+          usedMeals.add(MEAL_LABELS[item.meal] || item.meal);
+        });
+
+        document.getElementById('dashTotalCal').innerHTML = `${formatNum(totalCal)}<span class="stat-unit">کیلوکالری</span>`;
+        const estCal = estimateReferenceCalories(p);
+        document.getElementById('dashEstCalNote').textContent = estCal
+          ? `نیاز تخمینی روزانه: حدود ${formatNum(estCal)} کیلوکالری`
+          : 'پایش تعادل غذایی (بدون هدف کالری محدودکننده)';
+
+        const todayWater = state.waterLogs
+          .filter(w => w.date === today)
+          .reduce((sum, w) => sum + (Number(w.ml) || 0), 0);
+        const waterGoal = (p && Number(p.waterGoal)) ? Number(p.waterGoal) : 2000;
+
+        document.getElementById('dashTotalWater').innerHTML = `${formatNum(todayWater)}<span class="stat-unit">میلی‌لیتر</span>`;
+        document.getElementById('dashWaterTargetNote').textContent = `هدف تخمینی: ${formatNum(waterGoal)} میلی‌لیتر`;
+
+        document.getElementById('dashMealCount').innerHTML = `${formatNum(todayLogs.length)}<span class="stat-unit">مورد</span>`;
+        document.getElementById('dashActiveMeals').textContent = usedMeals.size > 0
+          ? Array.from(usedMeals).join('، ')
+          : 'هنوز وعده‌ای ثبت نشده';
+
+        const bmiInfo = calculateBMIInfo(p);
+        document.getElementById('dashBmiVal').textContent = bmiInfo.bmi ? formatNum(bmiInfo.bmi, 1) : '—';
+        document.getElementById('dashBmiStatus').textContent = bmiInfo.label;
+
+        // نوارهای درشت‌مغذی
+        document.getElementById('dashProteinVal').textContent = `${formatNum(totalPro, 1)} گرم`;
+        document.getElementById('dashCarbVal').textContent = `${formatNum(totalCarb, 1)} گرم`;
+        document.getElementById('dashFatVal').textContent = `${formatNum(totalFat, 1)} گرم`;
+        document.getElementById('dashFiberBadge').textContent = `فیبر: ${formatNum(totalFib, 1)} گرم`;
+
+        const macroSum = totalPro + totalCarb + totalFat;
+        document.getElementById('barProtein').style.width = macroSum > 0 ? `${Math.min(100, (totalPro / macroSum) * 100)}%` : '0%';
+        document.getElementById('barCarb').style.width = macroSum > 0 ? `${Math.min(100, (totalCarb / macroSum) * 100)}%` : '0%';
+        document.getElementById('barFat').style.width = macroSum > 0 ? `${Math.min(100, (totalFat / macroSum) * 100)}%` : '0%';
+
+        // نمودار ۷ روز اخیر
+        const last7 = [];
+        let sum7 = 0;
+        for (let i = 6; i >= 0; i--) {
+          const d = addDaysISO(today, -i);
+          const dayLogs = state.foodLogs.filter(l => l.date === d);
+          const c = dayLogs.reduce((s, x) => s + (Number(x.cal) || 0), 0);
+          sum7 += c;
+          last7.push({ date: d, label: formatJalaliShort(d), val: c, hasData: dayLogs.length > 0 });
+        }
+        document.getElementById('dashWeeklyAvg').textContent = `میانگین ۷ روز: ${formatNum(sum7 / 7)} کیلوکالری`;
+        renderBarChartSVG('dashWeeklyChart', last7, '#238B68', 'کالری');
+
+        // لیست فعالیت‌های اخیر
+        const recentContainer = document.getElementById('dashRecentList');
+        recentContainer.textContent = '';
+
+        if (todayLogs.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = `
+            <h3>امروز هنوز غذایی ثبت نکرده‌اید</h3>
+            <p>برای مشاهده محاسبه دقیق کالری و مواد مغذی، اولین وعده غذایی خود را از بانک غذاهای ایرانی انتخاب کنید.</p>
+          `;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-primary btn-sm';
+          btn.textContent = 'انتخاب و ثبت غذا';
+          btn.addEventListener('click', () => navigateTo('foods'));
+          empty.appendChild(btn);
+          recentContainer.appendChild(empty);
+          return;
+        }
+
+        todayLogs.slice().reverse().slice(0, 5).forEach(log => {
+          recentContainer.appendChild(createFoodLogElement(log, true));
+        });
+      }
+
+      /* =====================================================================
+         ۸. دفترچه غذایی روزانه (نمایش، افزودن، ویرایش و حذف)
+      ===================================================================== */
+      function renderDiary() {
+        const dateInput = document.getElementById('diaryDateInput');
+        dateInput.value = state.selectedDiaryDate;
+        document.getElementById('diaryJalaliLabel').textContent = formatJalaliFull(state.selectedDiaryDate);
+
+        const dayLogs = state.foodLogs.filter(l => l.date === state.selectedDiaryDate);
+        let dCal = 0, dPro = 0, dCarb = 0, dFat = 0;
+        dayLogs.forEach(l => {
+          dCal += Number(l.cal) || 0;
+          dPro += Number(l.pro) || 0;
+          dCarb += Number(l.carb) || 0;
+          dFat += Number(l.fat) || 0;
+        });
+
+        document.getElementById('diaryDayCal').textContent = formatNum(dCal);
+        document.getElementById('diaryDayPro').textContent = formatNum(dPro, 1);
+        document.getElementById('diaryDayCarb').textContent = formatNum(dCarb, 1);
+        document.getElementById('diaryDayFat').textContent = formatNum(dFat, 1);
+
+        const container = document.getElementById('mealsContainer');
+        container.textContent = '';
+
+        Object.keys(MEAL_LABELS).forEach(mealKey => {
+          const mealLogs = dayLogs.filter(l => l.meal === mealKey);
+          const mealCal = mealLogs.reduce((s, x) => s + (Number(x.cal) || 0), 0);
+
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const header = document.createElement('div');
+          header.className = 'card-header';
+
+          const titleWrap = document.createElement('div');
+          const h2 = document.createElement('h2');
+          h2.className = 'card-title';
+          h2.textContent = MEAL_LABELS[mealKey];
+          const sub = document.createElement('span');
+          sub.style.fontSize = '0.8rem';
+          sub.style.color = 'var(--text-muted)';
+          sub.textContent = `${formatNum(mealLogs.length)} مورد • ${formatNum(mealCal)} کیلوکالری`;
+          titleWrap.appendChild(h2);
+          titleWrap.appendChild(sub);
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn btn-secondary btn-sm';
+          addBtn.textContent = '+ افزودن به این وعده';
+          addBtn.addEventListener('click', () => {
+            window.__pendingMealForFood = mealKey;
+            navigateTo('foods');
+            showToast(`غذای مورد نظر را برای وعده «${MEAL_LABELS[mealKey]}» انتخاب کنید.`);
+          });
+
+          header.appendChild(titleWrap);
+          header.appendChild(addBtn);
+          card.appendChild(header);
+
+          if (mealLogs.length === 0) {
+            const p = document.createElement('p');
+            p.style.fontSize = '0.84rem';
+            p.style.color = 'var(--text-muted)';
+            p.textContent = 'موردی برای این وعده ثبت نشده است.';
+            card.appendChild(p);
+          } else {
+            mealLogs.forEach(log => {
+              card.appendChild(createFoodLogElement(log, false));
+            });
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      function createFoodLogElement(log, showMealBadge) {
+        const row = document.createElement('div');
+        row.className = 'list-item';
+
+        const main = document.createElement('div');
+        main.className = 'list-item-main';
+
+        const title = document.createElement('div');
+        title.className = 'list-item-title';
+        title.textContent = log.foodName + ' ';
+
+        if (showMealBadge) {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = MEAL_LABELS[log.meal] || log.meal;
+          title.appendChild(badge);
+        }
+
+        if (log.isSample) {
+          const sBadge = document.createElement('span');
+          sBadge.className = 'badge badge-sample';
+          sBadge.style.marginRight = '6px';
+          sBadge.textContent = 'نمونه';
+          title.appendChild(sBadge);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'list-item-meta';
+        meta.textContent = `${formatNum(log.amount, 1)} ${log.unitName} (${formatNum(log.grams)} گرم) • ${formatNum(log.cal)} کیلوکالری | پ: ${formatNum(log.pro, 1)}گ • ک: ${formatNum(log.carb, 1)}گ • چ: ${formatNum(log.fat, 1)}گ`;
+
+        main.appendChild(title);
+        main.appendChild(meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'list-item-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-outline btn-sm';
+        editBtn.textContent = 'ویرایش';
+        editBtn.addEventListener('click', () => openLogFoodModal(log.foodId, log));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger btn-sm';
+        delBtn.textContent = 'حذف';
+        delBtn.addEventListener('click', async () => {
+          const ok = await askConfirmation('حذف ثبت غذایی', `آیا از حذف «${log.foodName}» از دفترچه غذایی مطمئن هستید؟`);
+          if (!ok) return;
+          await dbDelete('foodLogs', log.id);
+          state.foodLogs = state.foodLogs.filter(x => x.id !== log.id);
+          showToast('مورد غذایی با موفقیت حذف شد.', 'success');
+          renderDiary();
+          renderDashboard();
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(main);
+        row.appendChild(actions);
+        return row;
+      }
+
+      /* =====================================================================
+         ۹. بانک غذاهای ایرانی، جستجو، علاقه‌مندی، غذای اختصاصی و دستور پخت
+      ===================================================================== */
+      function renderFoodCategoryChips() {
+        const wrap = document.getElementById('foodCategoryChips');
+        wrap.textContent = '';
+        FOOD_CATEGORIES.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chip ${state.selectedCategory === cat ? 'active' : ''}`;
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            state.selectedCategory = cat;
+            try { localStorage.setItem(LS_KEYS.selectedCategory, cat); } catch (e) {}
+            renderFoodCategoryChips();
+            renderFoodBank();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderFoodBank() {
+        const query = normalizePersian(document.getElementById('foodSearchInput').value);
+        const sortBy = document.getElementById('foodSortSelect').value;
+        const favFilter = document.getElementById('foodFavFilter').value;
+
+        let list = getAllFoods().filter(food => {
+          if (state.selectedCategory !== 'همه' && food.category !== state.selectedCategory) {
+            return false;
+          }
+          if (favFilter === 'fav' && !state.favorites.has(food.id)) {
+            return false;
+          }
+          if (favFilter === 'custom' && !food.isCustom) {
+            return false;
+          }
+          if (query) {
+            const hay = normalizePersian(`${food.name} ${food.category} ${food.note || ''}`);
+            return hay.includes(query);
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sortBy === 'cal_desc') return b.cal - a.cal;
+          if (sortBy === 'cal_asc') return a.cal - b.cal;
+          if (sortBy === 'pro_desc') return b.pro - a.pro;
+          return a.name.localeCompare(b.name, 'fa');
+        });
+
+        document.getElementById('foodResultCount').textContent = `تعداد موارد یافت‌شده: ${formatNum(list.length)} قلم غذا`;
+
+        const container = document.getElementById('foodBankList');
+        container.textContent = '';
+
+        if (list.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = `
+            <h3>غذایی با این مشخصات پیدا نشد</h3>
+            <p>عبارت جستجو را تغییر دهید یا این غذا را به‌صورت اختصاصی به بانک اضافه کنید.</p>
+          `;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-primary btn-sm';
+          btn.textContent = '+ افزودن غذای اختصاصی';
+          btn.addEventListener('click', () => document.getElementById('openCustomFoodModalBtn').click());
+          empty.appendChild(btn);
+          container.appendChild(empty);
+          return;
+        }
+
+        list.forEach(food => {
+          const card = document.createElement('div');
+          card.className = 'list-item';
+
+          const main = document.createElement('div');
+          main.className = 'list-item-main';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'list-item-title';
+          titleRow.textContent = food.name + ' ';
+
+          const catBadge = document.createElement('span');
+          catBadge.className = 'badge';
+          catBadge.textContent = food.category;
+          titleRow.appendChild(catBadge);
+
+          if (food.isCustom) {
+            const cBadge = document.createElement('span');
+            cBadge.className = 'badge badge-warn';
+            cBadge.style.marginRight = '6px';
+            cBadge.textContent = 'اختصاصی من';
+            titleRow.appendChild(cBadge);
+          }
+
+          const meta = document.createElement('div');
+          meta.className = 'list-item-meta';
+          meta.textContent = `در هر ۱۰۰ گرم: ${formatNum(food.cal)} کیلوکالری • پروتئین: ${formatNum(food.pro, 1)}گ • کربوهیدرات: ${formatNum(food.carb, 1)}گ • چربی: ${formatNum(food.fat, 1)}گ • فیبر: ${formatNum(food.fib || 0, 1)}گ`;
+
+          const noteDiv = document.createElement('div');
+          noteDiv.style.fontSize = '0.76rem';
+          noteDiv.style.color = 'var(--text-muted)';
+          noteDiv.style.marginTop = '3px';
+          noteDiv.textContent = `${food.source || ''}${food.note ? ' — ' + food.note : ''}`;
+
+          main.appendChild(titleRow);
+          main.appendChild(meta);
+          main.appendChild(noteDiv);
+
+          const actions = document.createElement('div');
+          actions.className = 'list-item-actions';
+
+          const isFav = state.favorites.has(food.id);
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.className = 'icon-btn';
+          favBtn.setAttribute('aria-label', isFav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها');
+          favBtn.title = isFav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها';
+          favBtn.style.color = isFav ? '#D64545' : 'var(--text-muted)';
+          favBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+          favBtn.addEventListener('click', async () => {
+            if (state.favorites.has(food.id)) {
+              await dbDelete('favorites', food.id);
+              state.favorites.delete(food.id);
+              showToast('از علاقه‌مندی‌ها حذف شد.');
+            } else {
+              await dbPut('favorites', { foodId: food.id });
+              state.favorites.add(food.id);
+              showToast('به غذاهای موردعلاقه اضافه شد.', 'success');
+            }
+            renderFoodBank();
+          });
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn btn-primary btn-sm';
+          addBtn.textContent = '+ ثبت در دفترچه';
+          addBtn.addEventListener('click', () => openLogFoodModal(food.id, null));
+
+          actions.appendChild(favBtn);
+          actions.appendChild(addBtn);
+
+          if (food.isCustom) {
+            const delFoodBtn = document.createElement('button');
+            delFoodBtn.type = 'button';
+            delFoodBtn.className = 'btn btn-danger btn-sm';
+            delFoodBtn.textContent = 'حذف';
+            delFoodBtn.addEventListener('click', async () => {
+              const ok = await askConfirmation('حذف غذای اختصاصی', `آیا از حذف «${food.name}» از بانک غذا مطمئن هستید؟`);
+              if (!ok) return;
+              await dbDelete('foods', food.id);
+              state.customFoods = state.customFoods.filter(f => f.id !== food.id);
+              renderFoodBank();
+              showToast('غذای اختصاصی حذف شد.', 'success');
+            });
+            actions.appendChild(delFoodBtn);
+          }
+
+          card.appendChild(main);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         ۱۰. مودال ثبت و ویرایش غذا در دفترچه غذایی
+      ===================================================================== */
+      function openLogFoodModal(foodId, existingLog) {
+        const food = getFoodById(foodId) || (existingLog ? {
+          id: existingLog.foodId,
+          name: existingLog.foodName,
+          cal: (existingLog.cal * 100) / existingLog.grams,
+          pro: (existingLog.pro * 100) / existingLog.grams,
+          carb: (existingLog.carb * 100) / existingLog.grams,
+          fat: (existingLog.fat * 100) / existingLog.grams,
+          fib: ((existingLog.fib || 0) * 100) / existingLog.grams,
+          units: [{ name: existingLog.unitName, grams: existingLog.grams / existingLog.amount }],
+          source: 'ثبت قبلی'
+        } : null);
+
+        if (!food) {
+          showToast('اطلاعات این غذا یافت نشد.', 'error');
+          return;
+        }
+
+        document.getElementById('logFoodModalTitle').textContent = existingLog ? 'ویرایش غذای ثبت‌شده' : 'ثبت غذا در دفترچه';
+        document.getElementById('logEditId').value = existingLog ? existingLog.id : '';
+        document.getElementById('logFoodId').value = food.id;
+        document.getElementById('logFoodNameDisplay').textContent = food.name;
+        document.getElementById('logFoodSourceDisplay').textContent = `${food.source || 'بانک غذای تندرست'} • ${formatNum(food.cal)} کیلوکالری در ۱۰۰ گرم`;
+
+        const unitSelect = document.getElementById('logUnitSelect');
+        unitSelect.textContent = '';
+
+        const units = [...(food.units || []), { name: 'گرم', grams: 1 }];
+        units.forEach((u, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(u.grams);
+          opt.dataset.unitName = u.name;
+          opt.textContent = u.name === 'گرم' ? 'گرم' : `${u.name} (حدود ${formatNum(u.grams)} گرم)`;
+          unitSelect.appendChild(opt);
+          if (existingLog && existingLog.unitName === u.name) {
+            unitSelect.selectedIndex = idx;
+          }
+        });
+
+        const mealSelect = document.getElementById('logMealSelect');
+        mealSelect.value = existingLog ? existingLog.meal : (window.__pendingMealForFood || 'lunch');
+        window.__pendingMealForFood = null;
+
+        document.getElementById('logDateSelect').value = existingLog ? existingLog.date : state.selectedDiaryDate;
+        document.getElementById('logAmountInput').value = existingLog ? existingLog.amount : 1;
+
+        function updateLiveNutritionPreview() {
+          const gramsPerUnit = Number(unitSelect.value) || 100;
+          const amount = Math.max(0, Number(document.getElementById('logAmountInput').value) || 0);
+          const totalGrams = gramsPerUnit * amount;
+          const res = computeFoodNutrition(food, totalGrams);
+
+          document.getElementById('calcGramsDisplay').textContent = `${formatNum(res.grams)} گرم`;
+          document.getElementById('calcCalDisplay').textContent = `${formatNum(res.cal)} کیلوکالری`;
+          document.getElementById('calcProDisplay').textContent = `پروتئین: ${formatNum(res.pro, 1)} گ`;
+          document.getElementById('calcCarbDisplay').textContent = `کربوهیدرات: ${formatNum(res.carb, 1)} گ`;
+          document.getElementById('calcFatDisplay').textContent = `چربی: ${formatNum(res.fat, 1)} گ`;
+          document.getElementById('calcFibDisplay').textContent = `فیبر: ${formatNum(res.fib, 1)} گ`;
+        }
+
+        unitSelect.onchange = updateLiveNutritionPreview;
+        document.getElementById('logAmountInput').oninput = updateLiveNutritionPreview;
+        updateLiveNutritionPreview();
+
+        document.getElementById('logFoodModal').classList.add('open');
+      }
+
+      /* =====================================================================
+         ۱۱. صفحه مدیریت آب مصرفی
+      ===================================================================== */
+      function renderWaterPage() {
+        const dateVal = state.selectedWaterDate;
+        document.getElementById('waterDateInput').value = dateVal;
+
+        const dayWaterLogs = state.waterLogs.filter(w => w.date === dateVal);
+        const totalMl = dayWaterLogs.reduce((s, x) => s + (Number(x.ml) || 0), 0);
+        const goalMl = (state.profile && Number(state.profile.waterGoal)) ? Number(state.profile.waterGoal) : 2000;
+
+        document.getElementById('waterDayTotal').textContent = `${formatNum(totalMl)} میلی‌لیتر`;
+        document.getElementById('waterDayLiters').textContent = `معادل ${formatNum(totalMl / 1000, 2)} لیتر`;
+        document.getElementById('waterGoalLabel').textContent = `مقدار مرجع روزانه: ${formatNum(goalMl)} میلی‌لیتر`;
+        document.getElementById('waterProgressBar').style.width = `${Math.min(100, (totalMl / goalMl) * 100)}%`;
+
+        // نمودار ۷ روزه آب
+        const last7 = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = addDaysISO(dateVal, -i);
+          const logs = state.waterLogs.filter(w => w.date === d);
+          const ml = logs.reduce((s, x) => s + (Number(x.ml) || 0), 0);
+          last7.push({ date: d, label: formatJalaliShort(d), val: ml, hasData: logs.length > 0 });
+        }
+        renderBarChartSVG('waterWeeklyChart', last7, '#2FA87F', 'میلی‌لیتر');
+
+        // تاریخچه
+        const listEl = document.getElementById('waterHistoryList');
+        listEl.textContent = '';
+
+        if (dayWaterLogs.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = `
+            <h3>در این تاریخ آبی ثبت نشده است</h3>
+            <p>با دکمه‌های ثبت سریع بالا، هر لیوان آب مصرفی خود را ثبت کنید.</p>
+          `;
+          listEl.appendChild(empty);
+          return;
+        }
+
+        dayWaterLogs.slice().reverse().forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'list-item';
+
+          const main = document.createElement('div');
+          main.className = 'list-item-main';
+          const title = document.createElement('div');
+          title.className = 'list-item-title';
+          title.textContent = `${formatNum(item.ml)} میلی‌لیتر آب `;
+          if (item.isSample) {
+            const b = document.createElement('span');
+            b.className = 'badge badge-sample';
+            b.textContent = 'نمونه';
+            title.appendChild(b);
+          }
+
+          const meta = document.createElement('div');
+          meta.className = 'list-item-meta';
+          meta.textContent = `زمان ثبت: ${toFaDigits(item.time || '—')}`;
+
+          main.appendChild(title);
+          main.appendChild(meta);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', async () => {
+            const ok = await askConfirmation('حذف ثبت آب', 'آیا این مورد از تاریخچه آب مصرفی حذف شود؟');
+            if (!ok) return;
+            await dbDelete('waterLogs', item.id);
+            state.waterLogs = state.waterLogs.filter(x => x.id !== item.id);
+            showToast('ثبت آب حذف شد.', 'success');
+            renderWaterPage();
+            renderDashboard();
+          });
+
+          row.appendChild(main);
+          row.appendChild(delBtn);
+          listEl.appendChild(row);
+        });
+      }
+
+      async function addWaterRecord(ml) {
+        const val = Number(ml);
+        if (!Number.isFinite(val) || val < 10 || val > 5000) {
+          showToast('مقدار آب باید بین ۱۰ تا ۵۰۰۰ میلی‌لیتر باشد.', 'error');
+          return;
+        }
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const rec = {
+          id: generateId('wtr'),
+          date: state.selectedWaterDate,
+          ml: val,
+          time: timeStr
+        };
+        await dbPut('waterLogs', rec);
+        state.waterLogs.push(rec);
+        showToast(`${formatNum(val)} میلی‌لیتر آب ثبت شد.`, 'success');
+        renderWaterPage();
+        renderDashboard();
+      }
+
+      /* =====================================================================
+         ۱۲. گزارش‌ها، نمودارهای SVG و خروجی CSV / چاپ
+      ===================================================================== */
+      function renderReportsPage() {
+        const days = state.reportRangeDays;
+        const today = getTodayISO();
+
+        const calSeries = [];
+        const waterSeries = [];
+        let sumCal = 0, sumPro = 0, sumCarb = 0, sumFat = 0, sumWater = 0;
+        let activeDaysCount = 0;
+
+        for (let i = days - 1; i >= 0; i--) {
+          const d = addDaysISO(today, -i);
+          const fLogs = state.foodLogs.filter(l => l.date === d);
+          const wLogs = state.waterLogs.filter(w => w.date === d);
+
+          const c = fLogs.reduce((s, x) => s + (Number(x.cal) || 0), 0);
+          const p = fLogs.reduce((s, x) => s + (Number(x.pro) || 0), 0);
+          const cb = fLogs.reduce((s, x) => s + (Number(x.carb) || 0), 0);
+          const ft = fLogs.reduce((s, x) => s + (Number(x.fat) || 0), 0);
+          const wt = wLogs.reduce((s, x) => s + (Number(x.ml) || 0), 0);
+
+          if (fLogs.length > 0 || wLogs.length > 0) activeDaysCount++;
+
+          sumCal += c;
+          sumPro += p;
+          sumCarb += cb;
+          sumFat += ft;
+          sumWater += wt;
+
+          calSeries.push({ date: d, label: formatJalaliShort(d), val: c, hasData: fLogs.length > 0 });
+          waterSeries.push({ date: d, label: formatJalaliShort(d), val: wt, hasData: wLogs.length > 0 });
+        }
+
+        document.getElementById('repAvgCal').innerHTML = `${formatNum(sumCal / days)}<span class="stat-unit">کالری</span>`;
+        document.getElementById('repAvgPro').innerHTML = `${formatNum(sumPro / days, 1)}<span class="stat-unit">گرم</span>`;
+        document.getElementById('repAvgWater').innerHTML = `${formatNum(sumWater / days)}<span class="stat-unit">م‌ل</span>`;
+        document.getElementById('repActiveDays').innerHTML = `${formatNum(activeDaysCount)}<span class="stat-unit">از ${formatNum(days)} روز</span>`;
+
+        renderBarChartSVG('repCalChart', calSeries, '#238B68', 'کیلوکالری');
+        renderBarChartSVG('repWaterChart', waterSeries, '#3A86FF', 'میلی‌لیتر');
+
+        // نمودار روند وزن
+        const sortedWeights = state.weightLogs.slice().sort((a, b) => a.date.localeCompare(b.date));
+        const weightSeries = sortedWeights.map(w => ({
+          date: w.date,
+          label: formatJalaliShort(w.date),
+          val: Number(w.weight),
+          hasData: true
+        }));
+        renderBarChartSVG('repWeightChart', weightSeries.slice(-10), '#F2A65A', 'کیلوگرم');
+
+        // خلاصه میانگین درشت‌مغذی‌ها
+        const macroBox = document.getElementById('repMacroSummary');
+        macroBox.innerHTML = `
+          <div class="list-item"><span>میانگین پروتئین روزانه</span><strong>${formatNum(sumPro / days, 1)} گرم</strong></div>
+          <div class="list-item"><span>میانگین کربوهیدرات روزانه</span><strong>${formatNum(sumCarb / days, 1)} گرم</strong></div>
+          <div class="list-item"><span>میانگین چربی روزانه</span><strong>${formatNum(sumFat / days, 1)} گرم</strong></div>
+        `;
+      }
+
+      // رسم نمودار ستونی واکنش‌گرا و خوانا با SVG
+      function renderBarChartSVG(containerId, items, barColor, unitLabel) {
+        const container = document.getElementById(containerId);
+        container.textContent = '';
+
+        if (!items || items.length === 0) {
+          container.innerHTML = `<div class="empty-state" style="padding: 18px;"><p>داده‌ای برای رسم نمودار در این بازه ثبت نشده است.</p></div>`;
+          return;
+        }
+
+        const maxVal = Math.max(...items.map(i => i.val), 10);
+        const width = Math.max(320, items.length * 42);
+        const height = 190;
+        const padTop = 24;
+        const padBottom = 34;
+        const chartH = height - padTop - padBottom;
+        const step = width / items.length;
+        const barW = Math.min(28, step * 0.56);
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.setAttribute('class', 'chart-svg');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', `نمودار ${unitLabel}`);
+
+        // خط مبنا
+        const baseLine = document.createElementNS(svgNS, 'line');
+        baseLine.setAttribute('x1', '8');
+        baseLine.setAttribute('x2', String(width - 8));
+        baseLine.setAttribute('y1', String(padTop + chartH));
+        baseLine.setAttribute('y2', String(padTop + chartH));
+        baseLine.setAttribute('stroke', 'var(--border)');
+        baseLine.setAttribute('stroke-width', '1.5');
+        svg.appendChild(baseLine);
+
+        items.forEach((item, idx) => {
+          const xCenter = idx * step + step / 2;
+          const barH = item.val > 0 ? Math.max(4, (item.val / maxVal) * chartH) : 2;
+          const yTop = padTop + chartH - barH;
+
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('x', String(xCenter - barW / 2));
+          rect.setAttribute('y', String(yTop));
+          rect.setAttribute('width', String(barW));
+          rect.setAttribute('height', String(barH));
+          rect.setAttribute('rx', '5');
+          rect.setAttribute('fill', item.hasData ? barColor : 'var(--border)');
+          svg.appendChild(rect);
+
+          if (item.val > 0 && items.length <= 12) {
+            const valText = document.createElementNS(svgNS, 'text');
+            valText.setAttribute('x', String(xCenter));
+            valText.setAttribute('y', String(yTop - 6));
+            valText.setAttribute('text-anchor', 'middle');
+            valText.setAttribute('font-size', '10');
+            valText.setAttribute('fill', 'var(--text)');
+            valText.textContent = formatNum(item.val);
+            svg.appendChild(valText);
+          }
+
+          if (items.length <= 14 || idx % 3 === 0 || idx === items.length - 1) {
+            const lbl = document.createElementNS(svgNS, 'text');
+            lbl.setAttribute('x', String(xCenter));
+            lbl.setAttribute('y', String(height - 10));
+            lbl.setAttribute('text-anchor', 'middle');
+            lbl.setAttribute('font-size', '10');
+            lbl.setAttribute('fill', 'var(--text-muted)');
+            lbl.textContent = item.label;
+            svg.appendChild(lbl);
+          }
+        });
+
+        container.appendChild(svg);
+      }
+
+      /* =====================================================================
+         ۱۳. پروفایل، تاریخچه وزن، پشتیبان‌گیری JSON و داده‌های نمونه
+      ===================================================================== */
+      function renderProfilePage() {
+        const p = state.profile;
+        if (!p) return;
+
+        document.getElementById('profName').value = p.name || '';
+        document.getElementById('profAge').value = p.age;
+        document.getElementById('profHeight').value = p.height;
+        document.getElementById('profWeight').value = p.weight;
+        document.getElementById('profGender').value = p.gender;
+        document.getElementById('profActivity').value = p.activity;
+        document.getElementById('profWaterGoal').value = p.waterGoal || 2000;
+        document.getElementById('profGoal').value = p.goal || 'balance';
+        document.getElementById('profAllergies').value = p.allergies || '';
+
+        const bmiInfo = calculateBMIInfo(p);
+        const bmiCard = document.getElementById('bmiDetailedCard');
+        bmiCard.innerHTML = `
+          <strong>شاخص توده بدنی (BMI): ${bmiInfo.bmi ? formatNum(bmiInfo.bmi, 1) : '—'} (${bmiInfo.label})</strong>
+          <p style="margin-top: 6px;">${bmiInfo.advice}</p>
+        `;
+
+        // تاریخچه وزن
+        document.getElementById('newWeightDate').value = getTodayISO();
+        const wList = document.getElementById('weightHistoryList');
+        wList.textContent = '';
+
+        const sorted = state.weightLogs.slice().sort((a, b) => b.date.localeCompare(a.date));
+        if (sorted.length === 0) {
+          wList.innerHTML = '<p style="font-size: 0.84rem; color: var(--text-muted);">هنوز سابقه وزنی ثبت نشده است.</p>';
+        } else {
+          sorted.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'list-item';
+            const span = document.createElement('span');
+            span.textContent = `${formatJalaliFull(item.date)} — ${formatNum(item.weight, 1)} کیلوگرم`;
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'btn btn-danger btn-sm';
+            del.textContent = 'حذف';
+            del.addEventListener('click', async () => {
+              const ok = await askConfirmation('حذف رکورد وزن', 'آیا این ثبت وزن حذف شود؟');
+              if (!ok) return;
+              await dbDelete('weightLogs', item.id);
+              state.weightLogs = state.weightLogs.filter(x => x.id !== item.id);
+              renderProfilePage();
+              showToast('رکورد وزن حذف شد.', 'success');
+            });
+            row.appendChild(span);
+            row.appendChild(del);
+            wList.appendChild(row);
+          });
+        }
+      }
+
+      /* =====================================================================
+         ۱۴. اتصال رویدادهای فرم‌ها، مودال‌ها و دکمه‌های عملیاتی
+      ===================================================================== */
+      function bindEvents() {
+        // ناوبری دسکتاپ و موبایل
+        document.querySelectorAll('#desktopNav .nav-item, #mobileNav .mob-nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+        });
+
+        document.querySelectorAll('[data-nav-target]').forEach(btn => {
+          btn.addEventListener('click', () => navigateTo(btn.dataset.navTarget));
+        });
+
+        document.getElementById('quickProfileBtn').addEventListener('click', () => navigateTo('profile'));
+
+        // میانبرهای داشبورد
+        document.getElementById('dashShortcutAddFood').addEventListener('click', () => navigateTo('foods'));
+        document.getElementById('dashShortcutAddWater').addEventListener('click', () => {
+          state.selectedWaterDate = getTodayISO();
+          addWaterRecord(250);
+        });
+
+        // فرم خوشامدگویی اولیه
+        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('obName').value.trim();
+          const age = Number(document.getElementById('obAge').value);
+          const height = Number(document.getElementById('obHeight').value);
+          const weight = Number(document.getElementById('obWeight').value);
+          const gender = document.getElementById('obGender').value;
+          const activity = document.getElementById('obActivity').value;
+          const goal = document.getElementById('obGoal').value;
+          const allergies = document.getElementById('obAllergies').value.trim();
+
+          let valid = true;
+          const setErr = (id, cond) => {
+            document.getElementById(id).classList.toggle('visible', !cond);
+            if (!cond) valid = false;
+          };
+
+          setErr('errObAge', Number.isInteger(age) && age >= 5 && age <= 100);
+          setErr('errObHeight', Number.isFinite(height) && height >= 50 && height <= 250);
+          setErr('errObWeight', Number.isFinite(weight) && weight >= 10 && weight <= 300);
+          setErr('errObGender', gender === 'male' || gender === 'female');
+          setErr('errObActivity', Boolean(activity));
+          setErr('errObGoal', Boolean(goal));
+
+          if (!valid) {
+            showToast('لطفاً فیلدهای مشخص‌شده را به درستی تکمیل کنید.', 'error');
+            return;
+          }
+
+          const profileObj = {
+            id: 'main_user',
+            name,
+            age,
+            height,
+            weight,
+            gender,
+            activity,
+            goal,
+            allergies,
+            waterGoal: Math.round(weight * 30)
+          };
+
+          await dbPut('profile', profileObj);
+          state.profile = profileObj;
+
+          const firstWeight = { id: generateId('wgt'), date: getTodayISO(), weight };
+          await dbPut('weightLogs', firstWeight);
+          state.weightLogs.push(firstWeight);
+
+          showToast('پروفایل شما با موفقیت ذخیره شد.', 'success');
+          navigateTo('dashboard');
+        });
+
+        // تاریخ دفترچه غذایی
+        document.getElementById('diaryDateInput').addEventListener('change', (e) => {
+          if (e.target.value) {
+            state.selectedDiaryDate = e.target.value;
+            renderDiary();
+          }
+        });
+
+        document.getElementById('diaryTodayBtn').addEventListener('click', () => {
+          state.selectedDiaryDate = getTodayISO();
+          renderDiary();
+        });
+
+        // جستجو و فیلتر بانک غذاها
+        document.getElementById('foodSearchInput').addEventListener('input', renderFoodBank);
+        document.getElementById('foodSortSelect').addEventListener('change', renderFoodBank);
+        document.getElementById('foodFavFilter').addEventListener('change', renderFoodBank);
+
+        // مودال ثبت غذا در دفترچه
+        const closeLogModal = () => document.getElementById('logFoodModal').classList.remove('open');
+        document.getElementById('closeLogFoodModal').addEventListener('click', closeLogModal);
+        document.getElementById('cancelLogFoodBtn').addEventListener('click', closeLogModal);
+
+        document.getElementById('logFoodForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('logEditId').value;
+          const foodId = document.getElementById('logFoodId').value;
+          const meal = document.getElementById('logMealSelect').value;
+          const date = document.getElementById('logDateSelect').value;
+          const unitSelect = document.getElementById('logUnitSelect');
+          const selectedOption = unitSelect.options[unitSelect.selectedIndex];
+          const gramsPerUnit = Number(unitSelect.value) || 100;
+          const unitName = selectedOption ? selectedOption.dataset.unitName : 'گرم';
+          const amount = Number(document.getElementById('logAmountInput').value);
+
+          if (!Number.isFinite(amount) || amount <= 0) {
+            showToast('مقدار مصرف باید بزرگتر از صفر باشد.', 'error');
+            return;
+          }
+
+          const food = getFoodById(foodId);
+          if (!food) {
+            showToast('غذای انتخاب‌شده معتبر نیست.', 'error');
+            return;
+          }
+
+          const totalGrams = gramsPerUnit * amount;
+          const nutr = computeFoodNutrition(food, totalGrams);
+
+          const logRecord = {
+            id: editId || generateId('log'),
+            foodId: food.id,
+            foodName: food.name,
+            meal,
+            date,
+            unitName,
+            amount,
+            grams: nutr.grams,
+            cal: nutr.cal,
+            pro: nutr.pro,
+            carb: nutr.carb,
+            fat: nutr.fat,
+            fib: nutr.fib
+          };
+
+          await dbPut('foodLogs', logRecord);
+          if (editId) {
+            const idx = state.foodLogs.findIndex(x => x.id === editId);
+            if (idx >= 0) state.foodLogs[idx] = logRecord;
+          } else {
+            state.foodLogs.push(logRecord);
+          }
+
+          state.selectedDiaryDate = date;
+          closeLogModal();
+          showToast(editId ? 'تغییرات غذا ذخیره شد.' : 'غذا با موفقیت به دفترچه اضافه شد.', 'success');
+          navigateTo('diary');
+        });
+
+        // مودال غذای اختصاصی
+        const cfModal = document.getElementById('customFoodModal');
+        const cfCatSelect = document.getElementById('cfCategory');
+        FOOD_CATEGORIES.filter(c => c !== 'همه').forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          cfCatSelect.appendChild(opt);
+        });
+
+        document.getElementById('openCustomFoodModalBtn').addEventListener('click', () => {
+          document.getElementById('customFoodForm').reset();
+          cfModal.classList.add('open');
+        });
+        document.getElementById('closeCustomFoodModal').addEventListener('click', () => cfModal.classList.remove('open'));
+        document.getElementById('cancelCustomFoodBtn').addEventListener('click', () => cfModal.classList.remove('open'));
+
+        document.getElementById('customFoodForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('cfName').value.trim();
+          const category = document.getElementById('cfCategory').value;
+          const unitName = document.getElementById('cfUnitName').value.trim() || 'پرس';
+          const unitWeight = Number(document.getElementById('cfUnitWeight').value);
+          const cal = Number(document.getElementById('cfCal').value);
+          const pro = Number(document.getElementById('cfPro').value);
+          const carb = Number(document.getElementById('cfCarb').value);
+          const fat = Number(document.getElementById('cfFat').value);
+          const fib = Number(document.getElementById('cfFib').value) || 0;
+
+          if (!name || !Number.isFinite(cal) || cal < 0) {
+            showToast('لطفاً نام و مقادیر تغذیه‌ای معتبر وارد کنید.', 'error');
+            return;
+          }
+
+          const newFood = {
+            id: generateId('cust_food'),
+            name,
+            category,
+            cal,
+            pro,
+            carb,
+            fat,
+            fib,
+            units: [{ name: unitName, grams: unitWeight }],
+            source: 'ثبت‌شده توسط کاربر',
+            note: 'غذای اختصاصی',
+            isCustom: true
+          };
+
+          await dbPut('foods', newFood);
+          state.customFoods.push(newFood);
+          cfModal.classList.remove('open');
+          renderFoodBank();
+          showToast('غذای اختصاصی به بانک اضافه شد.', 'success');
+        });
+
+        // مودال ساخت دستور پخت
+        const recModal = document.getElementById('recipeModal');
+        const recSelect = document.getElementById('recIngredientSelect');
+
+        function renderRecipeIngredients() {
+          const listEl = document.getElementById('recipeIngredientsList');
+          const sumBox = document.getElementById('recipeSummaryBox');
+          listEl.textContent = '';
+
+          if (state.recipeIngredients.length === 0) {
+            sumBox.textContent = 'مواد اولیه را اضافه کنید تا ارزش غذایی هر ۱۰۰ گرم محاسبه شود.';
+            return;
+          }
+
+          let totG = 0, totCal = 0, totPro = 0, totCarb = 0, totFat = 0, totFib = 0;
+
+          state.recipeIngredients.forEach((ing, idx) => {
+            totG += ing.grams;
+            totCal += (ing.grams * ing.food.cal) / 100;
+            totPro += (ing.grams * ing.food.pro) / 100;
+            totCarb += (ing.grams * ing.food.carb) / 100;
+            totFat += (ing.grams * ing.food.fat) / 100;
+            totFib += (ing.grams * (ing.food.fib || 0)) / 100;
+
+            const row = document.createElement('div');
+            row.className = 'list-item';
+            row.style.padding = '8px 10px';
+            const span = document.createElement('span');
+            span.textContent = `${ing.food.name} (${formatNum(ing.grams)} گرم)`;
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'btn btn-danger btn-sm';
+            rm.textContent = 'حذف';
+            rm.addEventListener('click', () => {
+              state.recipeIngredients.splice(idx, 1);
+              renderRecipeIngredients();
+            });
+            row.appendChild(span);
+            row.appendChild(rm);
+            listEl.appendChild(row);
+          });
+
+          const cal100 = (totCal * 100) / totG;
+          const pro100 = (totPro * 100) / totG;
+          const carb100 = (totCarb * 100) / totG;
+          const fat100 = (totFat * 100) / totG;
+
+          sumBox.innerHTML = `
+            <strong>وزن کل دستور پخت: ${formatNum(totG)} گرم</strong>
+            <div style="font-size: 0.84rem; margin-top: 4px;">
+              ارزش در هر ۱۰۰ گرم: <strong>${formatNum(cal100)} کیلوکالری</strong> | پروتئین: ${formatNum(pro100, 1)}گ | کربوهیدرات: ${formatNum(carb100, 1)}گ | چربی: ${formatNum(fat100, 1)}گ
+            </div>
+          `;
+        }
+
+        document.getElementById('openRecipeModalBtn').addEventListener('click', () => {
+          state.recipeIngredients = [];
+          document.getElementById('recipeForm').reset();
+          recSelect.textContent = '';
+          getAllFoods().forEach(f => {
+            const opt = document.createElement('option');
+            opt.value = f.id;
+            opt.textContent = f.name;
+            recSelect.appendChild(opt);
+          });
+          renderRecipeIngredients();
+          recModal.classList.add('open');
+        });
+
+        document.getElementById('closeRecipeModal').addEventListener('click', () => recModal.classList.remove('open'));
+        document.getElementById('cancelRecipeBtn').addEventListener('click', () => recModal.classList.remove('open'));
+
+        document.getElementById('addRecIngredientBtn').addEventListener('click', () => {
+          const food = getFoodById(recSelect.value);
+          const grams = Number(document.getElementById('recIngredientGrams').value);
+          if (!food || !Number.isFinite(grams) || grams <= 0) {
+            showToast('ماده اولیه و وزن معتبر وارد کنید.', 'error');
+            return;
+          }
+          state.recipeIngredients.push({ food, grams });
+          renderRecipeIngredients();
+        });
+
+        document.getElementById('recipeForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('recName').value.trim();
+          if (!name || state.recipeIngredients.length === 0) {
+            showToast('نام دستور پخت و حداقل یک ماده اولیه را وارد کنید.', 'error');
+            return;
+          }
+
+          let totG = 0, totCal = 0, totPro = 0, totCarb = 0, totFat = 0, totFib = 0;
+          state.recipeIngredients.forEach(ing => {
+            totG += ing.grams;
+            totCal += (ing.grams * ing.food.cal) / 100;
+            totPro += (ing.grams * ing.food.pro) / 100;
+            totCarb += (ing.grams * ing.food.carb) / 100;
+            totFat += (ing.grams * ing.food.fat) / 100;
+            totFib += (ing.grams * (ing.food.fib || 0)) / 100;
+          });
+
+          const recipeFood = {
+            id: generateId('recipe'),
+            name,
+            category: 'غذاهای سنتی',
+            cal: Number(((totCal * 100) / totG).toFixed(1)),
+            pro: Number(((totPro * 100) / totG).toFixed(1)),
+            carb: Number(((totCarb * 100) / totG).toFixed(1)),
+            fat: Number(((totFat * 100) / totG).toFixed(1)),
+            fib: Number(((totFib * 100) / totG).toFixed(1)),
+            units: [{ name: 'یک پرس کامل دستور پخت', grams: totG }, { name: 'نصف دستور پخت', grams: Math.round(totG / 2) }],
+            source: 'دستور پخت محاسبه‌شده کاربر',
+            note: `ترکیب ${formatNum(state.recipeIngredients.length)} ماده اولیه`,
+            isCustom: true
+          };
+
+          await dbPut('foods', recipeFood);
+          state.customFoods.push(recipeFood);
+          recModal.classList.remove('open');
+          renderFoodBank();
+          showToast('دستور پخت محاسبه و در بانک غذا ذخیره شد.', 'success');
+        });
+
+        // مدیریت آب
+        document.getElementById('waterDateInput').addEventListener('change', (e) => {
+          if (e.target.value) {
+            state.selectedWaterDate = e.target.value;
+            renderWaterPage();
+          }
+        });
+
+        document.querySelectorAll('.water-quick-btn').forEach(btn => {
+          btn.addEventListener('click', () => addWaterRecord(Number(btn.dataset.ml)));
+        });
+
+        document.getElementById('customWaterForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = Number(document.getElementById('customWaterMl').value);
+          addWaterRecord(val);
+          document.getElementById('customWaterMl').value = '';
+        });
+
+        // گزارش‌ها
+        document.querySelectorAll('#reportRangeChips .chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            document.querySelectorAll('#reportRangeChips .chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            state.reportRangeDays = Number(chip.dataset.range) || 7;
+            renderReportsPage();
+          });
+        });
+
+        document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+          if (state.foodLogs.length === 0) {
+            showToast('هیچ ثبت غذایی برای خروجی گرفتن وجود ندارد.', 'warning');
+            return;
+          }
+          const headers = ['تاریخ میلادی', 'تاریخ شمسی', 'وعده', 'نام غذا', 'مقدار', 'واحد', 'وزن (گرم)', 'کالری', 'پروتئین (گرم)', 'کربوهیدرات (گرم)', 'چربی (گرم)'];
+          const rows = state.foodLogs.map(l => [
+            l.date,
+            formatJalaliFull(l.date),
+            MEAL_LABELS[l.meal] || l.meal,
+            `"${String(l.foodName).replace(/"/g, '""')}"`,
+            l.amount,
+            `"${l.unitName}"`,
+            Math.round(l.grams),
+            Math.round(l.cal),
+            Number(l.pro).toFixed(1),
+            Number(l.carb).toFixed(1),
+            Number(l.fat).toFixed(1)
+          ]);
+          const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `tandorost-report-${getTodayISO()}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('فایل CSV سازگار با اکسل دانلود شد.', 'success');
+        });
+
+        document.getElementById('shareReportBtn').addEventListener('click', async () => {
+          const today = getTodayISO();
+          const todayCal = state.foodLogs.filter(l => l.date === today).reduce((s, x) => s + Number(x.cal), 0);
+          const todayWater = state.waterLogs.filter(w => w.date === today).reduce((s, x) => s + Number(x.ml), 0);
+          const text = `گزارش امروز در اپلیکیشن تندرست (${formatJalaliFull(today)}):\nکالری ثبت‌شده: ${formatNum(todayCal)} کیلوکالری\nآب مصرفی: ${formatNum(todayWater)} میلی‌لیتر`;
+
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: 'گزارش تغذیه تندرست', text });
+            } catch (e) {}
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('خلاصه گزارش در حافظه موقت کپی شد.', 'success');
+          }
+        });
+
+        // ویرایش پروفایل
+        document.getElementById('profileEditForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const age = Number(document.getElementById('profAge').value);
+          const height = Number(document.getElementById('profHeight').value);
+          const weight = Number(document.getElementById('profWeight').value);
+
+          if (!Number.isInteger(age) || age < 5 || age > 100 || height < 50 || height > 250 || weight < 10 || weight > 300) {
+            showToast('مقادیر سن، قد یا وزن خارج از محدوده مجاز هستند.', 'error');
+            return;
+          }
+
+          const updated = {
+            ...state.profile,
+            name: document.getElementById('profName').value.trim(),
+            age,
+            height,
+            weight,
+            gender: document.getElementById('profGender').value,
+            activity: document.getElementById('profActivity').value,
+            waterGoal: Math.max(500, Number(document.getElementById('profWaterGoal').value) || 2000),
+            goal: document.getElementById('profGoal').value,
+            allergies: document.getElementById('profAllergies').value.trim()
+          };
+
+          await dbPut('profile', updated);
+          state.profile = updated;
+          renderProfilePage();
+          showToast('مشخصات پروفایل به‌روزرسانی شد.', 'success');
+        });
+
+        // ثبت وزن جدید
+        document.getElementById('addWeightForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const weight = Number(document.getElementById('newWeightVal').value);
+          const date = document.getElementById('newWeightDate').value;
+          if (!Number.isFinite(weight) || weight < 10 || weight > 300 || !date) {
+            showToast('لطفاً وزن و تاریخ معتبر وارد کنید.', 'error');
+            return;
+          }
+          const rec = { id: generateId('wgt'), date, weight };
+          await dbPut('weightLogs', rec);
+          state.weightLogs.push(rec);
+
+          // به‌روزرسانی وزن فعلی پروفایل
+          state.profile.weight = weight;
+          await dbPut('profile', state.profile);
+
+          document.getElementById('newWeightVal').value = '';
+          renderProfilePage();
+          showToast('وزن جدید در تاریخچه ثبت شد.', 'success');
+        });
+
+        // خروجی JSON
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const payload = {
+            app: 'tandorost',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            profile: state.profile,
+            customFoods: state.customFoods,
+            foodLogs: state.foodLogs,
+            waterLogs: state.waterLogs,
+            weightLogs: state.weightLogs,
+            favorites: Array.from(state.favorites)
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `tandorost-backup-${getTodayISO()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('فایل پشتیبان JSON ذخیره شد.', 'success');
+        });
+
+        // بازیابی JSON
+        document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const data = JSON.parse(text);
+            if (data.app !== 'tandorost' || !data.profile) {
+              throw new Error('ساختار فایل پشتیبان نامعتبر است.');
+            }
+            const ok = await askConfirmation('بازیابی نسخه پشتیبان', 'با بازیابی این فایل، اطلاعات فعلی جایگزین می‌شوند. ادامه می‌دهید؟');
+            if (!ok) return;
+
+            await dbClearStore('profile');
+            await dbClearStore('foods');
+            await dbClearStore('foodLogs');
+            await dbClearStore('waterLogs');
+            await dbClearStore('weightLogs');
+            await dbClearStore('favorites');
+
+            await dbPut('profile', data.profile);
+            for (const f of (data.customFoods || [])) await dbPut('foods', f);
+            for (const l of (data.foodLogs || [])) await dbPut('foodLogs', l);
+            for (const w of (data.waterLogs || [])) await dbPut('waterLogs', w);
+            for (const wg of (data.weightLogs || [])) await dbPut('weightLogs', wg);
+            for (const fav of (data.favorites || [])) await dbPut('favorites', { foodId: fav });
+
+            await loadAllStateFromDB();
+            renderProfilePage();
+            showToast('اطلاعات با موفقیت بازیابی شدند.', 'success');
+          } catch (err) {
+            showToast('خطا در خواندن فایل پشتیبان: فایل معتبر نیست.', 'error');
+          } finally {
+            e.target.value = '';
+          }
+        });
+
+        // بارگذاری داده‌های نمونه با برچسب واضح «نمونه»
+        document.getElementById('loadSampleDataBtn').addEventListener('click', async () => {
+          const ok = await askConfirmation(
+            'افزودن داده‌های نمونه آزمایشی',
+            'چند وعده غذایی و ثبت آب آزمایشی با برچسب «نمونه» به امروز و دیروز اضافه می‌شوند تا نمودارها و گزارش‌ها را آزمایش کنید. آیا موافق هستید؟'
+          );
+          if (!ok) return;
+
+          const today = getTodayISO();
+          const yesterday = addDaysISO(today, -1);
+
+          const samples = [
+            { id: generateId('sample_log'), foodId: 'ir_035', foodName: 'نان سنگک سنتی', meal: 'breakfast', date: today, unitName: 'برش متوسط', amount: 1, grams: 75, cal: 193.5, pro: 6.45, carb: 38.6, fat: 1.05, fib: 2.85, isSample: true },
+            { id: generateId('sample_log'), foodId: 'ir_040', foodName: 'پنیر سفید ایرانی', meal: 'breakfast', date: today, unitName: 'قوطی کبریت', amount: 1.5, grams: 45, cal: 96.75, pro: 6.5, carb: 1.1, fat: 7.3, fib: 0, isSample: true },
+            { id: generateId('sample_log'), foodId: 'ir_003', foodName: 'زرشک‌پلو با مرغ (مخلوط)', meal: 'lunch', date: today, unitName: 'پرس متوسط', amount: 1, grams: 350, cal: 588, pro: 34.3, carb: 75.25, fat: 16.8, fib: 3.85, isSample: true },
+            { id: generateId('sample_log'), foodId: 'ir_032', foodName: 'عدسی خانگی', meal: 'dinner', date: yesterday, unitName: 'کاسه متوسط', amount: 1, grams: 260, cal: 270.4, pro: 16.6, carb: 41.1, fat: 4.4, fib: 10.9, isSample: true }
+          ];
+
+          for (const s of samples) {
+            await dbPut('foodLogs', s);
+            state.foodLogs.push(s);
+          }
+
+          const waterSamples = [
+            { id: generateId('sample_w'), date: today, ml: 250, time: '۰۹:۳۰', isSample: true },
+            { id: generateId('sample_w'), date: today, ml: 500, time: '۱۳:۱۵', isSample: true },
+            { id: generateId('sample_w'), date: yesterday, ml: 1500, time: '۱۸:۰۰', isSample: true }
+          ];
+
+          for (const ws of waterSamples) {
+            await dbPut('waterLogs', ws);
+            state.waterLogs.push(ws);
+          }
+
+          showToast('داده‌های نمونه با برچسب «نمونه» اضافه شدند.', 'success');
+          navigateTo('dashboard');
+        });
+
+        // یادآور محلی
+        document.getElementById('requestNotifBtn').addEventListener('click', async () => {
+          if (!('Notification' in window)) {
+            showToast('مرورگر شما از اعلان محلی پشتیبانی نمی‌کند.', 'warning');
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            new Notification('تندرست؛ دستیار هوشمند تغذیه', {
+              body: 'یادآور محلی فعال شد. نوشیدن آب و ثبت وعده‌ها را فراموش نکنید!'
+            });
+            showToast('اجازه ارسال یادآور محلی ثبت شد.', 'success');
+          } else {
+            showToast('اجازه ارسال اعلان داده نشد.', 'warning');
+          }
+        });
+
+        // بازنشانی کامل برنامه
+        document.getElementById('resetAllDataBtn').addEventListener('click', async () => {
+          const ok = await askConfirmation(
+            'حذف کامل اطلاعات کاربر',
+            'تمامی اطلاعات پروفایل، دفترچه غذایی، آب مصرفی و تاریخچه وزن شما برای همیشه حذف خواهند شد. آیا کاملاً مطمئن هستید؟'
+          );
+          if (!ok) return;
+
+          await dbClearStore('profile');
+          await dbClearStore('foods');
+          await dbClearStore('foodLogs');
+          await dbClearStore('waterLogs');
+          await dbClearStore('weightLogs');
+          await dbClearStore('favorites');
+
+          state.profile = null;
+          state.customFoods = [];
+          state.foodLogs = [];
+          state.waterLogs = [];
+          state.weightLogs = [];
+          state.favorites = new Set();
+
+          document.getElementById('onboardingForm').reset();
+          showToast('تمام اطلاعات حذف و برنامه بازنشانی شد.', 'success');
+          navigateTo('onboarding');
+        });
+      }
+
+      /* =====================================================================
+         ۱۵. بارگذاری اولیه از پایگاه داده و شروع برنامه
+      ===================================================================== */
+      async function loadAllStateFromDB() {
+        const profiles = await dbGetAll('profile');
+        state.profile = profiles.length > 0 ? profiles[0] : null;
+        state.customFoods = await dbGetAll('foods');
+        state.foodLogs = await dbGetAll('foodLogs');
+        state.waterLogs = await dbGetAll('waterLogs');
+        state.weightLogs = await dbGetAll('weightLogs');
+        const favs = await dbGetAll('favorites');
+        state.favorites = new Set(favs.map(f => f.foodId));
+      }
+
+      async function initApp() {
+        try {
+          document.getElementById('headerJalaliDate').textContent = formatJalaliFull(getTodayISO());
+          try {
+            const savedCat = localStorage.getItem(LS_KEYS.selectedCategory);
+            if (savedCat && FOOD_CATEGORIES.includes(savedCat)) {
+              state.selectedCategory = savedCat;
+            }
+          } catch (e) {}
+
+          setupTheme();
+          renderFoodCategoryChips();
+          bindEvents();
+
+          await loadAllStateFromDB();
+
+          if (state.profile) {
+            navigateTo('dashboard');
+          } else {
+            navigateTo('onboarding');
+          }
+        } catch (err) {
+          showToast('خطا در راه‌اندازی ذخیره‌سازی محلی مرورگر.', 'error');
+          navigateTo('onboarding');
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
+  
+  <!-- TANDOROST PWA SERVICE WORKER -->
+<script>
+  if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function () {
+
+      navigator.serviceWorker.register("./service-worker.js", {
+        scope: "./"
+      })
+      .then(function (registration) {
+
+        console.log(
+          "TANDOROST PWA registered successfully",
+          registration.scope
+        );
+
+      })
+      .catch(function (error) {
+
+        console.error(
+          "TANDOROST PWA registration failed:",
+          error
+        );
+
+      });
+
+    });
+
+  }
+</script>
+  
+  
+</body>
+</html>
